@@ -334,5 +334,33 @@
       "schema_version": 1
     },
     "published_on": "2026-11-27"
+  },
+  {
+    "entry": {
+      "model": {
+        "category": "Computer Vision",
+        "cover_url": "",
+        "name": "RF-DETR-Nano-BF16",
+        "package_license": "Apache-2.0",
+        "readme": "BF16 RF-DETR Nano as three compiled SDK units chained on the device, with the converted BF16 weights bundled. Run: fxbx run RF-DETR-Nano-BF16 --sample",
+        "short_description": "RF-DETR Nano BF16 on Furiosa RNGD: three on-device SDK units chained by fxbX, coordinate math in FP32. COCO val2017 AP 48.04 (original FP32 48.02), about 3.9 ms neural graph (about 4.9x the previous BF16 release).",
+        "source_license": "Apache-2.0",
+        "source_repo": "Roboflow/rf-detr-nano",
+        "source_revision": "9f201577d9415f0378084748d27e68586e6b3600"
+      },
+      "release": {
+        "adapter": "native_hf_detector",
+        "artifact_url": "https://huggingface.co/softandsweet/roboflow-rf-detr-nano-bf16-rngd-fxbx/resolve/9a334701db7f7456b2f0157e830376df9db1a196/releases/2026.4.0-bf16-384-dag3-fxbx1/e265ea22a0e08fb313acc53d8be50e6495f83c5bc237dd3b48fa2cd6a06a09f5/RF-DETR-Nano-BF16.fxbx",
+        "author_sha256": "e265ea22a0e08fb313acc53d8be50e6495f83c5bc237dd3b48fa2cd6a06a09f5",
+        "precision": "BF16",
+        "runtime_version": "0.10.2",
+        "sdk_version": "2026.4.0",
+        "target": "Furiosa RNGD",
+        "version": "2026.4.0-bf16-384-dag3-fxbx1",
+        "weights_mode": "standalone"
+      },
+      "schema_version": 1
+    },
+    "published_on": "2026-11-29"
   }
 ]
