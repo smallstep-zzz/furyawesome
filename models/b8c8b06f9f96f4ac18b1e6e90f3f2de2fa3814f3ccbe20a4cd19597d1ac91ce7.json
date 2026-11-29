@@ -5,7 +5,7 @@
     "name": "RF-DETR-Nano-BF16",
     "package_license": "Apache-2.0",
     "readme": "BF16 RF-DETR Nano as three compiled SDK units chained on the device, with the converted BF16 weights bundled. Run: fxbx run RF-DETR-Nano-BF16 --sample",
-    "short_description": "RF-DETR Nano BF16 on Furiosa RNGD: three on-device SDK units chained by fxbX, coordinate math in FP32. COCO val2017 AP 48.04 (original FP32 48.02), about 3.9 ms neural graph (about 4.9x the previous BF16 release).",
+    "short_description": "384×384 객체 탐지 · BF16 · 컴파일된 SDK 유닛 3개를 NPU 위에서 연결 실행 · COCO val2017 AP 48.04(원본 FP32 48.02) · 신경망 약 3.9ms(이전 BF16 약 19ms)",
     "source_license": "Apache-2.0",
     "source_repo": "Roboflow/rf-detr-nano",
     "source_revision": "9f201577d9415f0378084748d27e68586e6b3600"

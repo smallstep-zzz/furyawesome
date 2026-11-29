@@ -174,7 +174,7 @@
       "precision": "BF16",
       "sdk": "2026.4.0",
       "license": "Apache-2.0",
-      "description": "RF-DETR Nano BF16 on Furiosa RNGD: three on-device SDK units chained by fxbX, coordinate math in FP32. COCO val2017 AP 48.04 (original FP32 48.02), about 3.9 ms neural graph (about 4.9x the previous BF16 release).",
+      "description": "384×384 객체 탐지 · BF16 · 컴파일된 SDK 유닛 3개를 NPU 위에서 연결 실행 · COCO val2017 AP 48.04(원본 FP32 48.02) · 신경망 약 3.9ms(이전 BF16 약 19ms)",
       "published_on": "2026-11-29",
       "hf": "https://huggingface.co/softandsweet/roboflow-rf-detr-nano-bf16-rngd-fxbx",
       "usage": "https://github.com/smallstep-zzz/furyawesome/blob/main/usage/rf-detr-nano.md",
