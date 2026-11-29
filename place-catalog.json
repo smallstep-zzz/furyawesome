@@ -27,7 +27,7 @@
       "weights_mode": "external"
     },
     {
-      "id": "assets",
+      "id": "YOLO26n",
       "source": "ultralytics/assets",
       "category": "vision",
       "version": "2026.4.0-yolo26n-coarse10-fxbx2",
@@ -167,7 +167,7 @@
       "weights_mode": "external"
     },
     {
-      "id": "rf-detr-nano",
+      "id": "RF-DETR-Nano-BF16",
       "source": "Roboflow/rf-detr-nano",
       "category": "vision",
       "version": "2026.4.0-bf16-384-dag3-fxbx1",
