@@ -1,6 +1,6 @@
 # Contributing to FuryAwesome
 
-The [FuryAwesome Place](https://furyawesome.softandsweet5.chatgpt.site/#request)
+The [FuryAwesome Place](https://smallstep-zzz.github.io/furyawesome/#request)
 prepares a public GitHub issue. Sign in to GitHub and review the draft before submitting.
 
 Maintain releases through the Python catalog command from this repository:

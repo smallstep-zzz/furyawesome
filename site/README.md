@@ -1,10 +1,9 @@
 # FuryAwesome 웹사이트
 
-같은 정적 파일(`dist/`)을 GitHub Pages와 기존 ChatGPT Sites에서 사용할 수 있습니다.
-기존 Sites 주소와 `.openai/hosting.json` 설정은 유지합니다. Pages 배포는 기존 Sites를 재배포하거나 변경하지 않습니다.
+정적 파일(`dist/`)은 **GitHub Pages에만** 게시합니다. 기존 ChatGPT Sites 사이트(furyawesome.softandsweet5.chatgpt.site)에는 더 이상 게시하지 않으며,
+저장소에서 Sites 게시 설정(`.openai/hosting.json`)도 제거했습니다. 이미 게시된 Sites 페이지는 그대로 남아 있지만 갱신되지 않습니다.
 
 - GitHub Pages: https://smallstep-zzz.github.io/furyawesome/
-- 기존 사이트: https://furyawesome.softandsweet5.chatgpt.site/
 - 카탈로그와 사용법은 FuryAwesome `main`의 공개 JSON을 읽으며, 연결 실패 시 포함된 스냅샷을 표시합니다.
 - 포팅 요청은 GitHub Issue 작성창으로 연결합니다. GitHub 로그인 후 사용자가 최종 등록합니다.
 - 모델 파일은 기존 Hugging Face 다운로드 링크를 사용합니다.
@@ -14,7 +13,7 @@
 
 저장소 Settings → Pages → Source를 **GitHub Actions**로 설정합니다.
 `main` 갱신 또는 `Deploy GitHub Pages` 수동 실행으로 `dist/`를 게시합니다.
-Sites에는 `node site/scripts/build-arcade-worker.mjs`로 Worker를 만든 뒤 기존 배포 절차를 사용합니다. Pages에는 Worker를 빌드하지 않습니다. 기존에 게시된 게임과 순위표는 Pages 배포의 영향을 받지 않습니다.
+Pages는 정적 파일만 배포합니다. 배포 결과는 `gh run list --workflow "Deploy GitHub Pages"`로 확인하고, 페이지는 열 때 `main`의 공개 JSON을 읽으므로(`raw.githubusercontent.com`, 응답 최대 5분 캐시) 푸시 직후에는 몇 분 뒤 다시 확인합니다.
 
 ## 로컬 확인
 
@@ -28,8 +27,8 @@ http://localhost:8080/ 및 /arcade/에서 확인할 수 있습니다.
 
 ## Cloudflare 무료 점수판
 
-Worker 진입점은 `worker/cloudflare.mjs`이며, 게임 엔진과 검증 API를 기존 Sites와 공유합니다.
-`wrangler.jsonc`에는 공개 Pages·Sites 출처만 허용합니다. API는 로그인·쿠키·결제 정보를 사용하지 않습니다.
+Worker 진입점은 `worker/cloudflare.mjs`이며, 게임 엔진과 검증 API를 `worker/arcade.mjs`와 공유합니다.
+`wrangler.jsonc`는 공개 Pages 출처와 이전 Sites 출처만 허용합니다(이전 Sites 출처는 Worker를 다시 배포할 때 제거할 수 있습니다). API는 로그인·쿠키·결제 정보를 사용하지 않습니다.
 사이트 전체를 옮기지 않고 점수 API와 D1만 사용자 Cloudflare 계정에서 운영합니다.
 
 `site/`에서 공식 Wrangler 4.168.0을 사용합니다. Workers **Free**를 유지하고 유료 업그레이드는 하지 않습니다.
@@ -45,7 +44,7 @@ npm exec --yes --package=wrangler@4.168.0 -- wrangler deploy
 
 DB가 이미 생성되어 있다면 다시 만들지 않고 해당 DB의 `database_id`를 유지합니다.
 배포 후 응답으로 받은 실제 `https://…workers.dev/api/arcade/`를 `dist/arcade/config.js`에 설정하고 Pages를 배포합니다.
-비밀 토큰은 이 파일이나 Git에 저장하지 않습니다. 기존 Sites는 별도로 재배포하기 전까지 기존 DB를 사용합니다.
+비밀 토큰은 이 파일이나 Git에 저장하지 않습니다.
 
 검증:
 
@@ -64,5 +63,5 @@ node site/tests/arcade-worker.mjs
 - API: https://furyawesome-arcade.softandsweet.workers.dev/api/arcade/
 - D1: `furyawesome-arcade`, APAC. 기존 공용 점수 7개를 복사했습니다.
 - GitHub Pages는 이 독립 API를 사용하므로 ChatGPT 구독에 의존하지 않습니다.
-- 기존 ChatGPT 사이트와 기존 DB는 유지하며, 기존 사이트는 별도 재배포 전까지 이전 DB를 사용합니다.
+- 이전 ChatGPT Sites 사이트와 그 DB는 더 이상 갱신하지 않습니다.
 - 이후 API 코드를 바꾸면 `site/`에서 Wrangler로 재배포합니다. GitHub Pages 배포는 정적 파일만 갱신합니다.
