@@ -210,16 +210,10 @@ window.furyRunRecipes = {
     "serveNote": "처음 설치할 때는 접힌 환경 안내의 SDK와 OCR 후처리 의존성을 먼저 준비하세요."
   },
   "ultralytics/assets": {
-    "version": "2026.4.0-yolo26n-coarse10-fxbx2",
-    "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run YOLO26n --sample",
-    "rerun": "source fury/bin/activate\nfxbx run YOLO26n --sample",
+    "version": "2026.4.0-yolo26n-bf16-r1",
+    "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run YOLO26n-BF16 --sample",
+    "rerun": "source fury/bin/activate\nfxbx run YOLO26n-BF16 --sample",
     "activate": "source fury/bin/activate",
-    "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu\npython -m pip install --upgrade fxbx\nfxbx run YOLO26n --sample",
-    "serve": "fxbx serve YOLO26n --port 8000",
-    "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve YOLO26n --port 8000",
-    "serveQuick": "source fury/bin/activate\nfxbx serve YOLO26n --port 8000",
-    "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {'image': 'sample'}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/predict\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\ntext = json.dumps(result, ensure_ascii=False, indent=2)\nfilename = \"result.json\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
-    "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu\npython -m pip install --upgrade fxbx\nfxbx serve YOLO26n --port 8000",
-    "serveNote": ""
+    "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run YOLO26n-BF16 --sample"
   }
 };

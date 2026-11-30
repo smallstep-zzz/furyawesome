@@ -388,27 +388,21 @@ window.furyWebUsageSnapshot = {
       }
     },
     "ultralytics/assets": {
-      "version": "2026.4.0-yolo26n-coarse10-fxbx2",
-      "author_sha256": "45125818ff0c85452f0af7617b1ef88c8be04be48c3bbede9f710c1aaca7b138",
+      "version": "2026.4.0-yolo26n-bf16-r1",
+      "author_sha256": "9441e9f1d8e0588e0614cff1087163d6783ac1669675b05073ed594150b8aa49",
       "recipe": {
-        "version": "2026.4.0-yolo26n-coarse10-fxbx2",
-        "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run YOLO26n --sample",
-        "rerun": "source fury/bin/activate\nfxbx run YOLO26n --sample",
+        "version": "2026.4.0-yolo26n-bf16-r1",
+        "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run YOLO26n-BF16 --sample",
+        "rerun": "source fury/bin/activate\nfxbx run YOLO26n-BF16 --sample",
         "activate": "source fury/bin/activate",
-        "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu\npython -m pip install --upgrade fxbx\nfxbx run YOLO26n --sample",
-        "serve": "fxbx serve YOLO26n --port 8000",
-        "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve YOLO26n --port 8000",
-        "serveQuick": "source fury/bin/activate\nfxbx serve YOLO26n --port 8000",
-        "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {'image': 'sample'}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/predict\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\ntext = json.dumps(result, ensure_ascii=False, indent=2)\nfilename = \"result.json\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
-        "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu\npython -m pip install --upgrade fxbx\nfxbx serve YOLO26n --port 8000",
-        "serveNote": ""
+        "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run YOLO26n-BF16 --sample"
       },
       "introduction": {
-        "title": "YOLO26n · 사진 속 물체의 위치를 빠르게 찾기",
-        "about": "사람, 버스, 자동차, 동물 등 80종 물체를 찾아 위치와 신뢰도를 알려주는 작은 탐지 모델입니다. 입력 사진을 분석합니다.",
-        "use": "카메라 화면의 물체 수를 세거나 사람·차량 탐지 기능을 시제품에 붙일 때 활용하세요. 입력은 중앙을 잘라 640×640으로 맞추며 결과 좌표도 이 크롭 기준입니다.",
-        "performance": "단일 RNGD, NPU 배치 1. 각 640프레임의 연속 처리에서 56.4–58.2 FPS(전처리·전송·CPU 후처리 포함). 한 장씩 HTTP 호출하면 60–77ms였습니다. 신경망 본체 10단위는 NPU, TopK·인덱스 순위 처리는 CPU입니다. 두 샘플 수치 일치와 실제 NPU 실행을 확인했으며 전체 COCO mAP 평가는 하지 않았습니다.",
-        "version": "2026.4.0-yolo26n-coarse10-fxbx2"
+        "title": "YOLO26n BF16 · 사진 속 물체를 FP32보다 빠르게 찾기",
+        "about": "사람, 버스, 자동차, 동물 등 COCO 80종 물체를 찾아 위치와 신뢰도를 알려주는 작은 탐지 모델의 BF16 버전입니다. 입력 사진을 분석합니다.",
+        "use": "카메라 화면의 물체 수를 세거나 사람·차량 탐지 기능을 시제품에 붙일 때 활용하세요. 입력은 중앙을 잘라 640×640으로 맞추며 결과 좌표도 이 크롭 기준입니다. 이전 FP32 게시본(2026.4.0-yolo26n-coarse10-fxbx2)과 입력·출력 형식이 같습니다.",
+        "performance": "단일 RNGD, NPU 배치 1, 같은 조건 비교에서 이미지 한 장 호출 30.3ms(FP32 게시본 34.9ms), 연속 32프레임 62.4 FPS(FP32 58.0 FPS)였습니다. 연속 처리는 CPU의 이미지 처리가 병목이라 NPU 실행(12.9ms)보다 프레임당 시간(16.0ms)이 깁니다. COCO val2017 5000장 AP 0.2752로 FP32 CPU 기준 0.2775보다 0.0023 낮습니다. 신경망 본체는 NPU, 이미지 처리와 TopK·인덱스 순위 처리는 CPU이며 CPU 폴백과 실행 중 컴파일은 없습니다. HTTP 서빙은 검증하지 않았습니다.",
+        "version": "2026.4.0-yolo26n-bf16-r1"
       }
     }
   }
