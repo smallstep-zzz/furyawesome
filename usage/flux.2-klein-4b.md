@@ -23,34 +23,25 @@ fxbx serve black-forest-labs/FLUX.2-klein-4B@2026.4.0-klein4b-fxbx1-ctx2048 --po
 
 ```python
 from pathlib import Path
+import base64
 import json
 from urllib.request import Request, urlopen
-from shutil import copyfile
 
-payload = {'height': 512,
- 'prompt': 'A small red fox beside a mountain lake at sunrise, golden autumn trees',
+payload = {'prompt': 'A small red fox beside a mountain lake at sunrise, golden autumn trees',
+ 'n': 1,
+ 'size': '512x512',
  'seed': 20261102,
- 'steps': 4,
- 'width': 512}
+ 'steps': 4}
 
 request = Request(
-    "http://127.0.0.1:8000/predict", data=json.dumps(payload).encode(),
+    "http://127.0.0.1:8000/v1/images/generations", data=json.dumps(payload).encode(),
     headers={"Content-Type": "application/json"},
 )
 with urlopen(request, timeout=600) as response:  # raises on an HTTP error status
     result = json.load(response)
-source = Path(result['image_path'])
-output = Path('result.png')
-if source.resolve() != output.resolve():
-    copyfile(source, output)
+output = Path("result.png")
+output.write_bytes(base64.b64decode(result["data"][0]["b64_json"]))
 print(output.resolve())
-text = json.dumps(result, ensure_ascii=False, indent=2)
-filename = "result.json"
-if len(text) > 2000:
-    Path(filename).write_text(text + "\n", encoding="utf-8")
-    print(Path(filename).resolve())
-else:
-    print(text)
 ```
 
 5번 RNGD에서 모델 적재 후 첫 짧은 요청은 74.4초, 이어서 보낸 2,048토큰 요청은 24.3초가 걸렸습니다. 캐시 상태가 다른 개별 관측값입니다.
