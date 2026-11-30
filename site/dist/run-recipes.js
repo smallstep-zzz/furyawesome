@@ -210,7 +210,7 @@ window.furyRunRecipes = {
     "serveNote": "처음 설치할 때는 접힌 환경 안내의 SDK와 OCR 후처리 의존성을 먼저 준비하세요."
   },
   "ultralytics/assets": {
-    "version": "2026.4.0-yolo26n-bf16-r1",
+    "version": "2026.4.0-yolo26n-bf16-r2",
     "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run YOLO26n-BF16 --sample",
     "rerun": "source fury/bin/activate\nfxbx run YOLO26n-BF16 --sample",
     "activate": "source fury/bin/activate",

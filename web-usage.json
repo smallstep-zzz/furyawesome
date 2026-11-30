@@ -387,10 +387,10 @@
       }
     },
     "ultralytics/assets": {
-      "version": "2026.4.0-yolo26n-bf16-r1",
-      "author_sha256": "9441e9f1d8e0588e0614cff1087163d6783ac1669675b05073ed594150b8aa49",
+      "version": "2026.4.0-yolo26n-bf16-r2",
+      "author_sha256": "561ebe9d942c9fe870362f03cb93dfa883ccdb26f9cc056391f7738dec4a028f",
       "recipe": {
-        "version": "2026.4.0-yolo26n-bf16-r1",
+        "version": "2026.4.0-yolo26n-bf16-r2",
         "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run YOLO26n-BF16 --sample",
         "rerun": "source fury/bin/activate\nfxbx run YOLO26n-BF16 --sample",
         "activate": "source fury/bin/activate",
@@ -400,8 +400,8 @@
         "title": "YOLO26n BF16 · 사진 속 물체를 FP32보다 빠르게 찾기",
         "about": "사람, 버스, 자동차, 동물 등 COCO 80종 물체를 찾아 위치와 신뢰도를 알려주는 작은 탐지 모델의 BF16 버전입니다. 입력 사진을 분석합니다.",
         "use": "카메라 화면의 물체 수를 세거나 사람·차량 탐지 기능을 시제품에 붙일 때 활용하세요. 입력은 중앙을 잘라 640×640으로 맞추며 결과 좌표도 이 크롭 기준입니다. 이전 FP32 게시본(2026.4.0-yolo26n-coarse10-fxbx2)과 입력·출력 형식이 같습니다.",
-        "performance": "단일 RNGD, NPU 배치 1, 같은 조건 비교에서 이미지 한 장 호출 30.3ms(FP32 게시본 34.9ms), 연속 32프레임 62.4 FPS(FP32 58.0 FPS)였습니다. 연속 처리는 CPU의 이미지 처리가 병목이라 NPU 실행(12.9ms)보다 프레임당 시간(16.0ms)이 깁니다. COCO val2017 5000장 AP 0.2752로 FP32 CPU 기준 0.2775보다 0.0023 낮습니다. 신경망 본체는 NPU, 이미지 처리와 TopK·인덱스 순위 처리는 CPU이며 CPU 폴백과 실행 중 컴파일은 없습니다. HTTP 서빙은 검증하지 않았습니다.",
-        "version": "2026.4.0-yolo26n-bf16-r1"
+        "performance": "단일 RNGD, NPU 배치 1, 같은 조건 비교에서 이미지 한 장 호출 24.4ms(FP32 게시본 31.4ms), 연속 32프레임 96.7 FPS(FP32 58.2 FPS)였습니다. 신경망 본체의 NPU 실행은 7.4ms이며 CPU가 다음 3프레임을 병렬로 준비합니다. 한 장 호출은 이미지 열기·크롭 등 CPU 작업이 시간의 대부분입니다. COCO val2017 5000장 AP 0.2753으로 FP32 CPU 기준 0.2775보다 0.0022 낮습니다. CPU 폴백과 실행 중 컴파일은 없으며 HTTP 서빙은 검증하지 않았습니다.",
+        "version": "2026.4.0-yolo26n-bf16-r2"
       }
     }
   }
