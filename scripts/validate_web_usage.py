@@ -29,6 +29,7 @@ def validate(root):
             subprocess.run(['bash','-n'],input=recipe[key],text=True,check=True)
         if recipe.get('serve'):
             ast.parse(recipe['python'])
+            if recipe.get('openai'):ast.parse(recipe['openai'])
             for key in ['serveSetup','serveQuick']:
                 subprocess.run(['bash','-n'],input=recipe[key],text=True,check=True)
     return {'status':'passed','current_models':len(current['models'])}

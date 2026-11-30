@@ -63,7 +63,8 @@ window.furyRunRecipes = {
     "serveQuick": "source fury/bin/activate\nfxbx serve black-forest-labs/FLUX.2-klein-4B --port 8000",
     "python": "from pathlib import Path\nimport base64\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {'prompt': 'A small red fox beside a mountain lake at sunrise, golden autumn trees',\n 'n': 1,\n 'size': '512x512',\n 'seed': 20261102,\n 'steps': 4}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/v1/images/generations\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\noutput = Path(\"result.png\")\noutput.write_bytes(base64.b64decode(result[\"data\"][0][\"b64_json\"]))\nprint(output.resolve())",
     "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu\npython -m pip install --upgrade 'fxbx[weights]>=0.10.2' diffusers==0.41.0 furiosa-tcc==2026.4.0 furiosa-torch==2026.4.0 pillow==13.0.0 safetensors==0.8.0 transformers==5.20.2\nfxbx serve black-forest-labs/FLUX.2-klein-4B --port 8000",
-    "serveNote": ""
+    "serveNote": "",
+    "openai": "# 추가 설치: python -m pip install openai\nfrom pathlib import Path\nimport base64\nfrom openai import OpenAI\n\nclient = OpenAI(base_url=\"http://127.0.0.1:8000/v1\", api_key=\"fxbx\")  # 로컬 서버는 키를 확인하지 않습니다\nresult = client.images.generate(\n    prompt='A small red fox beside a mountain lake at sunrise, golden autumn trees',\n    n=1, size='512x512',\n    extra_body={'seed': 20261102, 'steps': 4},\n)\noutput = Path(\"result.png\")\noutput.write_bytes(base64.b64decode(result.data[0].b64_json))\nprint(output.resolve())"
   },
   "SupersonicLabs/Julia-1": {
     "version": "2026.4.0-choice40-fxbx2",

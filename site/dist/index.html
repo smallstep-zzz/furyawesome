@@ -1322,8 +1322,8 @@ window.FURY_DATA = {
 
 </script>
 <script src="catalog-snapshot.js?v=9ab67158dc34"></script>
-<script src="run-recipes.js?v=ab0ab6969387"></script>
-<script src="web-usage-snapshot.js?v=a1a8b4da5fc1"></script>
+<script src="run-recipes.js?v=61def36275d4"></script>
+<script src="web-usage-snapshot.js?v=6e85e5227db2"></script>
 <script src="catalog.js?v=51f94ac88c14"></script>
 <script src="multi-npu.js?v=c038380a10fb" defer></script>
 <script src="model-introductions.js?v=43e4899b9753"></script>
@@ -1461,7 +1461,7 @@ function renderTerminal() {
  } else if(state.runTab==='serve' && m.serve && m.python) {
   currentCodes.set('activate',m.activate);
   const serveNote=m.serveNote ? `<p class="simple-usage-note">${esc(m.serveNote)}</p>` : ''; 
-  $('run-content').innerHTML=serveNote+switchHtml+codeBlock('server',fresh?'01 / SERVER · FIRST RUN':'01 / SERVER · RUN AGAIN',fresh?m.serveSetup:m.serveQuick,'전체 복사')+codeBlock('client','02 / PYTHON · SAME SERVER',m.python)+`<div class="simple-usage-note client-usage-note">Python 코드는 서버의 다른 터미널에서 실행하세요. <button class="copy-button activate-copy" type="button" data-copy="activate" data-copy-label="venv 활성화 복사">${icon('copy')}<span>venv 활성화 복사</span></button> HTTP 클라이언트에는 <code>requests</code>가 필요합니다.</div>`+info+details;
+  $('run-content').innerHTML=serveNote+switchHtml+codeBlock('server',fresh?'01 / SERVER · FIRST RUN':'01 / SERVER · RUN AGAIN',fresh?m.serveSetup:m.serveQuick,'전체 복사')+codeBlock('client','02 / PYTHON · SAME SERVER',m.python)+(m.openai?codeBlock('openai','03 / PYTHON · OPENAI SDK (선택)',m.openai):'')+`<div class="simple-usage-note client-usage-note">Python 코드는 서버의 다른 터미널에서 실행하세요. <button class="copy-button activate-copy" type="button" data-copy="activate" data-copy-label="venv 활성화 복사">${icon('copy')}<span>venv 활성화 복사</span></button> 02번 코드는 표준 라이브러리만 씁니다.${m.openai?' 03번만 <code>pip install openai</code>가 필요합니다.':''}</div>`+info+details;
  } else {
   $('run-content').innerHTML=`<div class="run-empty">${icon('file')}<h3>모델별 사용법을 확인하세요.</h3><p>릴리스에 필요한 환경, 입력 예제와 실행 방법은 사용법에 있습니다.</p><a href="${esc(m.usage)}" target="_blank" rel="noopener noreferrer">모델 사용법 보기 ↗</a></div>`;
  }
