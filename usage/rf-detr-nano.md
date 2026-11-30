@@ -14,7 +14,7 @@
 ## 설치와 샘플
 
 ```bash
-python -m venv --system-site-packages fury
+python -m venv fury
 source fury/bin/activate
 python -m pip install --upgrade fxbx
 fxbx run RF-DETR-Nano-BF16 --sample

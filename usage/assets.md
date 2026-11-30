@@ -5,7 +5,7 @@
 SDK가 설치된 Python 환경에서 실행하세요.
 
 ```bash
-python -m venv --system-site-packages fury
+python -m venv fury
 source fury/bin/activate
 python -m pip install --upgrade fxbx
 fxbx run YOLO26n --sample
@@ -18,7 +18,7 @@ fxbx run YOLO26n --sample
 첫 번째 터미널에서 모델을 서빙합니다.
 
 ```bash
-python -m venv --system-site-packages fury
+python -m venv fury
 source fury/bin/activate
 python -m pip install --upgrade fxbx
 fxbx serve YOLO26n --port 8000
