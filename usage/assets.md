@@ -7,7 +7,7 @@ SDK가 설치된 Python 환경에서 실행하세요.
 ```bash
 python -m venv --system-site-packages fury
 source fury/bin/activate
-python -m pip install --upgrade fxbx requests
+python -m pip install --upgrade fxbx
 fxbx run YOLO26n --sample
 ```
 
@@ -20,24 +20,25 @@ fxbx run YOLO26n --sample
 ```bash
 python -m venv --system-site-packages fury
 source fury/bin/activate
-python -m pip install --upgrade fxbx requests
+python -m pip install --upgrade fxbx
 fxbx serve YOLO26n --port 8000
 ```
 
-서버가 준비되면 같은 서버의 다른 터미널에서 아래 Python 코드를 실행합니다. `requests`가 필요합니다. 짧은 응답은 터미널에 표시하고, 2,000자를 넘으면 현재 폴더에 저장합니다.
+서버가 준비되면 같은 서버의 다른 터미널에서 아래 Python 코드를 실행합니다. 추가 패키지는 필요 없습니다. 짧은 응답은 터미널에 표시하고, 2,000자를 넘으면 현재 폴더에 저장합니다.
 
 ```python
 from pathlib import Path
 import json
-import requests
+from urllib.request import Request, urlopen
 
 payload = {'image': 'sample'}
 
-response = requests.post(
-    "http://127.0.0.1:8000/predict", json=payload, timeout=600,
+request = Request(
+    "http://127.0.0.1:8000/predict", data=json.dumps(payload).encode(),
+    headers={"Content-Type": "application/json"},
 )
-response.raise_for_status()
-result = response.json()
+with urlopen(request, timeout=600) as response:  # raises on an HTTP error status
+    result = json.load(response)
 text = json.dumps(result, ensure_ascii=False, indent=2)
 filename = "result.json"
 if len(text) > 2000:
@@ -58,7 +59,7 @@ Required SDK: 2026.4.0; runtime: 0.10.2
 Install or upgrade the published fxbX runtime in the compatible SDK environment:
 
 ```bash
-python -m pip install --upgrade "fxbx>=0.10.2"
+python -m pip install --upgrade fxbx
 fxbx --version
 fxbx doctor
 ```

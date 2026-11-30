@@ -19,12 +19,12 @@ fxbx run black-forest-labs/FLUX.2-klein-4B@2026.4.0-klein4b-fxbx1-ctx2048 --samp
 fxbx serve black-forest-labs/FLUX.2-klein-4B@2026.4.0-klein4b-fxbx1-ctx2048 --port 8000
 ```
 
-서버가 준비되면 같은 호스트의 다른 터미널에서 실행합니다. Python 예제에는 `requests`가 필요합니다.
+서버가 준비되면 같은 호스트의 다른 터미널에서 실행합니다. Python 예제에는 추가 패키지는 필요 없습니다. 
 
 ```python
 from pathlib import Path
 import json
-import requests
+from urllib.request import Request, urlopen
 from shutil import copyfile
 
 payload = {'height': 512,
@@ -33,11 +33,12 @@ payload = {'height': 512,
  'steps': 4,
  'width': 512}
 
-response = requests.post(
-    "http://127.0.0.1:8000/predict", json=payload, timeout=600,
+request = Request(
+    "http://127.0.0.1:8000/predict", data=json.dumps(payload).encode(),
+    headers={"Content-Type": "application/json"},
 )
-response.raise_for_status()
-result = response.json()
+with urlopen(request, timeout=600) as response:  # raises on an HTTP error status
+    result = json.load(response)
 source = Path(result['image_path'])
 output = Path('result.png')
 if source.resolve() != output.resolve():

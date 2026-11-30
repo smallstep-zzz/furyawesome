@@ -19,15 +19,20 @@ fxbx run PaddlePaddle/PP-OCRv5_mobile_det_onnx --sample
 fxbx serve PaddlePaddle/PP-OCRv5_mobile_det_onnx --port 8000
 ```
 
-같은 서버의 다른 터미널에서 호출합니다(`requests` 필요).
+같은 서버의 다른 터미널에서 호출합니다(추가 패키지 필요 없음).
 
 ```python
 from pathlib import Path
-import requests
+import json
+from urllib.request import Request, urlopen
 
-response = requests.post("http://127.0.0.1:8000/predict", json={"image": "sample"}, timeout=120)
-response.raise_for_status()
-text = response.json()["text"]
+request = Request(
+    "http://127.0.0.1:8000/predict", data=json.dumps({"image": "sample"}).encode(),
+    headers={"Content-Type": "application/json"},
+)
+with urlopen(request, timeout=120) as response:  # raises on an HTTP error status
+    body = json.load(response)
+text = body["text"]
 if len(text) > 2000:
     Path("result.txt").write_text(text, encoding="utf-8")
     print(Path("result.txt").resolve())
