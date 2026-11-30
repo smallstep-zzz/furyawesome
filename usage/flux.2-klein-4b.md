@@ -44,6 +44,27 @@ output.write_bytes(base64.b64decode(result["data"][0]["b64_json"]))
 print(output.resolve())
 ```
 
+### OpenAI Python SDK로 호출
+
+같은 서버를 `openai` 패키지로 호출할 수도 있습니다. 이 예제만 `python -m pip install openai` 설치가 필요합니다.
+
+```python
+# 추가 설치: python -m pip install openai
+from pathlib import Path
+import base64
+from openai import OpenAI
+
+client = OpenAI(base_url="http://127.0.0.1:8000/v1", api_key="fxbx")  # 로컬 서버는 키를 확인하지 않습니다
+result = client.images.generate(
+    prompt='A small red fox beside a mountain lake at sunrise, golden autumn trees',
+    n=1, size='512x512',
+    extra_body={'seed': 20261102, 'steps': 4},
+)
+output = Path("result.png")
+output.write_bytes(base64.b64decode(result.data[0].b64_json))
+print(output.resolve())
+```
+
 5번 RNGD에서 모델 적재 후 첫 짧은 요청은 74.4초, 이어서 보낸 2,048토큰 요청은 24.3초가 걸렸습니다. 캐시 상태가 다른 개별 관측값입니다.
 
 [고정 릴리스와 설치 안내](https://huggingface.co/softandsweet/black-forest-labs-flux-2-klein-4b-rngd-fxbex/resolve/f56496ff2f7e62f0746010584a3b326a0290e19d/releases/2026.4.0-klein4b-fxbx1-ctx2048/e07d750065f2ec16e8a83db36fe9e6564e1b948100966b8ee2a3e12c288a552f/USAGE.md)
