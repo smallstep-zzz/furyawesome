@@ -11,4 +11,4 @@
 - 새 안내는 FHA의 `forge_fxbex.web_usage`로 실제 패키지 계약에서 생성해 FuryAwesome `web-usage.json`에 등록한다. 소개·예제의 version과 artifact SHA256은 현재 릴리스와 일치해야 한다. 서빙 코드는 실제 HTTP 확인 이후 제공한다.
 - 회귀 검사: 현재 카탈로그의 모든 모델에 샘플·소개가 있고 검증된 서빙은 Python 호출이 있는지 검사한다. 미래 릴리스에 과거의 서빙 코드를 재사용하지 않는다.
 
-- SDK가 설치된 Python에서 SDK 패키지를 이어받아야 하는 모델은 첫 줄에 `--system-site-packages`를 쓰며, 검증한 HTTP 예제에 필요한 `requests`는 세 번째 줄에 함께 설치할 수 있다. 기본 명령은 여전히 네 줄이다.
+- 가상환경은 항상 일반 venv(`python -m venv fury`)다. `--system-site-packages`로 호스트 패키지를 이어받지 않는다. SDK의 Python 패키지를 포함해 패키지가 선언한 의존성은 fxbX가 첫 실행에서 설치하고, HTTP 예제는 표준 라이브러리만 쓴다.
