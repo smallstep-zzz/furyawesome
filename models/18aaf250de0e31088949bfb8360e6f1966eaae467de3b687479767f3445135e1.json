@@ -1,0 +1,25 @@
+{
+  "model": {
+    "category": "Computer Vision",
+    "cover_url": "",
+    "name": "YOLO26n-BF16",
+    "package_license": "AGPL-3.0",
+    "readme": "사진 속 사람·차량·동물 등 COCO 80종 물체의 위치와 점수를 찾습니다. 같은 YOLO26n을 BF16으로 컴파일한 버전이며, FP32 게시본(YOLO26n)과 입력·출력 계약이 같습니다. 고정 640×640 중앙 크롭 입력이고 좌표는 이 크롭 이미지 기준입니다. 신경망 본체는 단일 RNGD에서 BF16으로 실행하고, 이미지 처리와 TopK·정수 인덱스 순위 처리는 CPU에서 수행합니다. COCO val2017 5000장에서 AP 0.2753을 측정했습니다(FP32 CPU 기준 0.2775, 차이 -0.0022). 같은 조건(fxbx 이미지 경로 입력, NPU 0번, 한 세션에서 번갈아 측정)에서 이미지 한 장 호출은 BF16 24.4ms·FP32 게시본 31.4ms, 연속 32프레임은 BF16 96.7 FPS·FP32 58.2 FPS였습니다. 신경망 본체의 NPU 실행 시간은 7.4ms이고, 연속 처리는 CPU가 3프레임을 병렬로 앞서 준비합니다. 한 장 호출은 이미지 열기·크롭 등 CPU 작업이 시간의 대부분입니다. 새 venv에서 pip install fxbx만으로 샘플 실행을 확인했고 CPU 폴백·실행 중 컴파일은 0건입니다. HTTP 서빙(fxbx serve)은 검증하지 않았습니다. 원본은 GitHub ultralytics/assets v8.4.0의 고정 SHA256 ONNX입니다. 모델·샘플은 AGPL-3.0, 어댑터·FuryNo5 소스는 각 Apache-2.0 고지를 유지합니다. SDK 바이너리는 포함하지 않습니다.",
+    "short_description": "사진에서 사람·차량 등 80종 물체 탐지 · BF16 · 단일 RNGD · 640px 연속 입력 약 97 FPS",
+    "source_license": "AGPL-3.0",
+    "source_repo": "ultralytics/assets",
+    "source_revision": "dcececebff9fe00420c144baa5cd25a641d10aa6"
+  },
+  "release": {
+    "adapter": "native_hf_detector",
+    "artifact_url": "https://huggingface.co/softandsweet/ultralytics-yolo26n-rngd-fxbx/resolve/bba4fa47aa9a5a4ddef9e603ac5d4019771b6900/releases/2026.4.0-yolo26n-bf16-r2/561ebe9d942c9fe870362f03cb93dfa883ccdb26f9cc056391f7738dec4a028f/YOLO26n-BF16.fxbx",
+    "author_sha256": "561ebe9d942c9fe870362f03cb93dfa883ccdb26f9cc056391f7738dec4a028f",
+    "precision": "BF16",
+    "runtime_version": "0.10.5",
+    "sdk_version": "2026.4.0",
+    "target": "Furiosa RNGD",
+    "version": "2026.4.0-yolo26n-bf16-r2",
+    "weights_mode": "standalone"
+  },
+  "schema_version": 1
+}
