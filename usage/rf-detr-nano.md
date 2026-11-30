@@ -16,7 +16,7 @@
 ```bash
 python -m venv --system-site-packages fury
 source fury/bin/activate
-python -m pip install --upgrade fxbx==0.10.2 requests Pillow==13.0.0 huggingface_hub==1.33.0 numpy==2.4.6 safetensors==0.8.0 tokenizers==0.23.3 torchvision==0.25.0+cpu transformers==5.20.2
+python -m pip install --upgrade fxbx
 fxbx run RF-DETR-Nano-BF16 --sample
 ```
 
@@ -41,7 +41,7 @@ fxbx serve Roboflow/rf-detr-nano@2026.4.0-bf16-384-merged86-fxbx1 --port 8000
 ```python
 from pathlib import Path
 import json
-import requests
+from urllib.request import Request, urlopen
 from zipfile import ZipFile
 from fxbex.hub import resolve_package
 
@@ -50,11 +50,12 @@ with ZipFile(resolve_package('RF-DETR-Nano-BF16')) as package:
 
 payload = {'image': str(Path('input-1-sample.png').resolve()), 'threshold': 0.3}
 
-response = requests.post(
-    "http://127.0.0.1:8000/predict", json=payload, timeout=600,
+request = Request(
+    "http://127.0.0.1:8000/predict", data=json.dumps(payload).encode(),
+    headers={"Content-Type": "application/json"},
 )
-response.raise_for_status()
-result = response.json()
+with urlopen(request, timeout=600) as response:  # raises on an HTTP error status
+    result = json.load(response)
 text = json.dumps(result, ensure_ascii=False, indent=2)
 filename = "result.json"
 if len(text) > 2000:

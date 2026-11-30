@@ -16,12 +16,12 @@ fxbx run yolo11-onnx --sample
 fxbx serve yolo11-onnx --port 8000
 ```
 
-서버가 준비되면 같은 서버의 다른 터미널에서 아래 Python 코드를 실행합니다. `requests`가 필요합니다. 짧은 응답은 터미널에 표시하고, 2,000자를 넘으면 현재 폴더에 저장합니다.
+서버가 준비되면 같은 서버의 다른 터미널에서 아래 Python 코드를 실행합니다. 추가 패키지는 필요 없습니다. 짧은 응답은 터미널에 표시하고, 2,000자를 넘으면 현재 폴더에 저장합니다.
 
 ```python
 from pathlib import Path
 import json
-import requests
+from urllib.request import Request, urlopen
 from shutil import copyfile
 from zipfile import ZipFile
 from fxbex.hub import resolve_package
@@ -31,11 +31,12 @@ with ZipFile(resolve_package('yolo11-onnx')) as package:
 
 payload = {'image': str(Path('input-1-bus.jpg').resolve())}
 
-response = requests.post(
-    "http://127.0.0.1:8000/predict", json=payload, timeout=300,
+request = Request(
+    "http://127.0.0.1:8000/predict", data=json.dumps(payload).encode(),
+    headers={"Content-Type": "application/json"},
 )
-response.raise_for_status()
-result = response.json()
+with urlopen(request, timeout=300) as response:  # raises on an HTTP error status
+    result = json.load(response)
 source = Path(result['output'])
 source = source / 'detections.png'
 output = Path('detections.png')
@@ -58,7 +59,7 @@ Linux RNGD 서버에서 호환 드라이버와 Python 3.11 가상환경을 준�
 ```bash
 python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu torchvision==0.25.0+cpu
 python -m pip install --upgrade 'fxbx[weights] @ git+https://github.com/smallstep-zzz/fxbX.git@9cfc771' \
-  furiosa-torch==2026.4.0 furiosa-tcc==2026.4.0 onnx==1.23.2 onnx2torch==1.5.15 requests
+  furiosa-torch==2026.4.0 furiosa-tcc==2026.4.0 onnx==1.23.2 onnx2torch==1.5.15
 python -m pip check
 ```
 
