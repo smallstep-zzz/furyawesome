@@ -33,9 +33,9 @@ python scripts/multi_npu.py verify PROFILE_ID /path/to/runtime-receipt.json
 python scripts/multi_npu.py check
 ```
 
-Start with `verification: {"state": "unverified"}`. After running the complete sample
+Start with `verification: {"state": "unverified"}`; unverified profiles are kept for internal testing and are not listed on the site or in `MULTI_NPU.md`. After running the complete sample
 on the target topology, provide a runtime receipt containing `passed: true`,
 `artifact_sha256`, `npu_count`, `topology`, `sdk`, `verified_on` (YYYY-MM-DD),
 and an optional public `evidence_url`. Commit `multi-npu.json` and `MULTI_NPU.md`
-together. The Site reads the same data and removes the pending badge after a
+together. The Site reads the same data and lists a profile only after a
 passing receipt is recorded. A cross-host run cannot verify a same-host profile.

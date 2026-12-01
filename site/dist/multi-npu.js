@@ -41,18 +41,17 @@
     for (const profile of catalog.profiles) {
       const placement = topology[profile.topology];
       const verification = profile.verification;
+      // Unverified profiles are kept for internal testing and are not listed.
       if (typeof placement !== 'string' || !Number.isInteger(profile.npu_count) || profile.npu_count < 2 ||
           !publicUrl.test(profile.artifact_url) || !publicUrl.test(profile.usage_url) ||
-          !['verified', 'unverified'].includes(verification?.state)) continue;
+          verification?.state !== 'verified') continue;
 
       const item = element('li', '');
       const info = element('div', '');
       info.append(element('strong', profile.source_repo), element('small',
         `RNGD ${profile.npu_count}장 · ${placement} · SDK ${profile.sdk} · ${profile.version}`));
       const actions = element('div', '', 'multi-npu-actions');
-      if (verification.state === 'unverified') {
-        actions.append(element('span', '실행 미검증', 'multi-npu-pending'));
-      } else if (publicUrl.test(verification.evidence_url)) {
+      if (publicUrl.test(verification.evidence_url)) {
         actions.append(link('실행 검증 기록', verification.evidence_url));
       } else {
         actions.append(element('span', '실행 검증 완료'));
