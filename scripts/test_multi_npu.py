@@ -1,4 +1,4 @@
-"""A verification receipt can only clear the badge for its own compiled profile."""
+"""Only a verification receipt for its own compiled profile makes the profile public."""
 import json
 import unittest
 
@@ -18,13 +18,13 @@ class MultiNpuVerificationTest(unittest.TestCase):
         self.receipt = {key: self.profile[key] for key in ('artifact_sha256', 'npu_count', 'topology', 'sdk')}
         self.receipt.update(passed=True, verified_on='2026-11-24')
 
-    def test_success_clears_pending_badge(self):
-        self.assertIn('미검증', render([self.profile]))
+    def test_success_lists_profile(self):
+        self.assertNotIn(self.profile['source_repo'], render([self.profile]))
         confirm(self.profile, json.dumps(self.receipt).encode())
-        self.assertNotIn('미검증', render([self.profile]))
+        self.assertIn(self.profile['source_repo'], render([self.profile]))
         self.assertIn('검증 완료', render([self.profile]))
 
-    def test_unrelated_or_failed_receipt_keeps_pending_badge(self):
+    def test_unrelated_or_failed_receipt_keeps_profile_hidden(self):
         for change in ({'topology': 'cross_host_pipeline'}, {'npu_count': 1}, {'npu_count': 2.0},
                        {'artifact_sha256': '3' * 64}, {'passed': False}):
             with self.subTest(change=change), self.assertRaises(ValueError):

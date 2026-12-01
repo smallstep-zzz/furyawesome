@@ -77,9 +77,12 @@ def render(profiles):
              '장치 수와 연결 방식은 각 프로필의 조건입니다. 실제 실행 상태는 릴리스별 검증 기록을 따릅니다.', '',
              '| 모델 | 물리 RNGD | 배치 | SDK / 버전 | 실행 | 파일 | 사용법 |',
              '| --- | ---: | --- | --- | --- | --- | --- |']
+    # Unverified profiles stay in multi-npu.json for internal testing but are not shown publicly.
     for profile in profiles:
         v = profile['verification']
-        status = '미검증' if v['state'] == 'unverified' else '검증 완료'
+        if v['state'] != 'verified':
+            continue
+        status = '검증 완료'
         if v.get('evidence_url'):
             status = f'[{status}]({v["evidence_url"]})'
         lines.append(f'| {profile["source_repo"]} | {profile["npu_count"]} | {TOPOLOGIES[profile["topology"]]} | '

@@ -6,7 +6,7 @@ Furiosa RNGD에서 사용할 수 있는 fxbX 모델을 모아 놓은 카탈로�
 
 CLI 실행을 지원하는 모델은 이름으로 샘플을 실행할 수 있습니다. 실행 계획 패키지는 표의 Python 예제와 별도 가중치를 사용합니다.
 
-RNGD 두 장 이상을 사용하는 구성은 [다중 NPU 릴리스](MULTI_NPU.md)에서 배치 방식과 실행 검증 상태를 확인할 수 있습니다.
+RNGD 두 장 이상을 사용하는 구성은 [다중 NPU 릴리스](MULTI_NPU.md)에서 실행 검증이 끝난 구성의 배치 방식을 확인할 수 있습니다.
 
 ```bash
 pip install --upgrade fxbx
