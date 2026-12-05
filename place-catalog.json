@@ -99,7 +99,7 @@
     {
       "id": "Julia-2",
       "source": "SupersonicLabs/Julia-2",
-      "category": "other",
+      "category": "decision",
       "version": "long32k-0.1",
       "precision": "BF16",
       "sdk": "2026.4.0",
