@@ -97,20 +97,6 @@
       "weights_mode": "external"
     },
     {
-      "id": "Julia-2",
-      "source": "SupersonicLabs/Julia-2",
-      "category": "other",
-      "version": "2026.4.0-julia2-long32k-fxbx1",
-      "precision": "BF16",
-      "sdk": "2026.4.0",
-      "license": "Apache-2.0",
-      "description": "Julia-2 decision model (text/JSON path) on Furiosa RNGD: option probabilities for typed questions, BF16, prompts up to 32768 tokens (longer prompts are rejected, not truncated).",
-      "published_on": "2026-12-05",
-      "hf": "https://huggingface.co/softandsweet/julia-2-bf16-long32k-rngd-fxbx",
-      "usage": "https://huggingface.co/softandsweet/julia-2-bf16-long32k-rngd-fxbx",
-      "weights_mode": "standalone"
-    },
-    {
       "id": "laya-typed-decisions",
       "source": "convaiinnovations/laya-typed-decisions",
       "category": "decision",
