@@ -215,5 +215,12 @@ window.furyRunRecipes = {
     "rerun": "source fury/bin/activate\nfxbx run YOLO26n-BF16 --sample",
     "activate": "source fury/bin/activate",
     "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run YOLO26n-BF16 --sample"
+  },
+  "SupersonicLabs/Julia-2": {
+    "version": "long32k-0.1",
+    "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Julia-2 --sample",
+    "rerun": "source fury/bin/activate\nfxbx run Julia-2 --sample",
+    "activate": "source fury/bin/activate",
+    "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Julia-2 --sample"
   }
 };
