@@ -412,13 +412,19 @@
         "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Julia-2 --sample",
         "rerun": "source fury/bin/activate\nfxbx run Julia-2 --sample",
         "activate": "source fury/bin/activate",
-        "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Julia-2 --sample"
+        "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Julia-2 --sample",
+        "serve": "fxbx serve SupersonicLabs/Julia-2@long32k-0.1 --port 8000",
+        "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve SupersonicLabs/Julia-2@long32k-0.1 --port 8000",
+        "serveQuick": "source fury/bin/activate\nfxbx serve SupersonicLabs/Julia-2@long32k-0.1 --port 8000",
+        "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {'questions': {'team': {'criteria': {'billing': 'Payments: charges, refunds, '\n                                                'invoices',\n                                     'tech': 'Technical support: login, app errors'},\n                        'instructions': 'Which team should handle this ticket?',\n                        'type': 'choice'}},\n 'state': {'ticket': 'I was charged twice for my subscription and want a refund.'}}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/predict\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\ntext = json.dumps(result, ensure_ascii=False, indent=2)\nfilename = \"result.json\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
+        "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve SupersonicLabs/Julia-2@long32k-0.1 --port 8000",
+        "serveNote": ""
       },
       "introduction": {
         "title": "Julia-2 · 긴 입력(최대 32768토큰)을 읽고 선택지 확률을 알려주는 결정 모델",
         "about": "상황 설명(텍스트 또는 JSON)과 질문을 받아, 질문마다 각 선택지의 확률과 가장 가능성 높은 선택지를 알려주는 Julia-2 결정 모델의 RNGD BF16 버전입니다. 글을 생성하지 않고 선택지 확률만 계산합니다. 텍스트·JSON 경로만 포함하며 이미지·오디오·라이브 입력은 없습니다. 원본 체크포인트는 DRAFT 상태입니다(Apache-2.0).",
         "use": "고객 문의 분류, 긴 로그나 티켓 기록을 읽고 담당 팀·긴급 여부를 고르는 일에 쓰세요. 프롬프트 한도는 32768토큰이며 넘는 입력은 자르지 않고 오류로 거절합니다. 32769~262144토큰은 검증하지 않았습니다. 패키지에 실행 가능한 파이썬(FHA 런타임 소스와 어댑터)이 들어 있으므로 신뢰하는 게시자의 파일만 쓰세요.",
-        "performance": "단일 RNGD에서 첫 실행은 모델 적재·준비에 약 3.6분 걸립니다. 적재 뒤 짧은 입력 한 건은 약 0.1~0.7초, 8203토큰 입력에 질문 2개는 약 13초였습니다. 앞부분은 64토큰 묶음으로 처리해 약 4k토큰 7초, 8k 12초, 16k 25초, 32k 61초(청크 구간만, 측정)이고, 남는 토큰과 질문별 꼬리는 토큰당 약 85ms로 하나씩 처리해 최대 약 5초가 더해집니다. 확률은 CPU fp32 기준과 짧은 입력에서 최대 0.0019, 8203토큰 입력에서 최대 0.0049 차이였습니다. 읽기 헤드는 BF16이며(원본은 fp32) 패키지 경로의 최장 검증 입력은 8203토큰, 32769토큰은 청크 런타임 단독 측정입니다. CPU 폴백과 실행 중 컴파일은 없으며 HTTP 서빙은 검증하지 않았습니다.",
+        "performance": "단일 RNGD에서 첫 실행은 모델 적재·준비에 약 3.6분 걸립니다. 적재 뒤 짧은 입력 한 건은 약 0.1~0.7초, 8203토큰 입력에 질문 2개는 약 13초였습니다. 앞부분은 64토큰 묶음으로 처리해 약 4k토큰 7초, 8k 12초, 16k 25초, 32k 61초(청크 구간만, 측정)이고, 남는 토큰과 질문별 꼬리는 토큰당 약 85ms로 하나씩 처리해 최대 약 5초가 더해집니다. 확률은 CPU fp32 기준과 짧은 입력에서 최대 0.0019, 8203토큰 입력에서 최대 0.0049 차이였습니다. 읽기 헤드는 BF16이며(원본은 fp32) 패키지 경로의 최장 검증 입력은 8203토큰, 32769토큰은 청크 런타임 단독 측정입니다. CPU 폴백과 실행 중 컴파일은 없으며 HTTP 서빙(fxbx serve)은 검증했으며, 서버의 요청 본문 제한이 64KiB라 한 요청에 약 14,000토큰까지 보낼 수 있습니다(실측 13,942토큰 19초). 그보다 긴 입력은 fxbx run이나 Python 세션으로 호출하세요.",
         "version": "long32k-0.1"
       }
     }

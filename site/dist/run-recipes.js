@@ -221,6 +221,12 @@ window.furyRunRecipes = {
     "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Julia-2 --sample",
     "rerun": "source fury/bin/activate\nfxbx run Julia-2 --sample",
     "activate": "source fury/bin/activate",
-    "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Julia-2 --sample"
+    "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Julia-2 --sample",
+    "serve": "fxbx serve SupersonicLabs/Julia-2@long32k-0.1 --port 8000",
+    "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve SupersonicLabs/Julia-2@long32k-0.1 --port 8000",
+    "serveQuick": "source fury/bin/activate\nfxbx serve SupersonicLabs/Julia-2@long32k-0.1 --port 8000",
+    "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {'questions': {'team': {'criteria': {'billing': 'Payments: charges, refunds, '\n                                                'invoices',\n                                     'tech': 'Technical support: login, app errors'},\n                        'instructions': 'Which team should handle this ticket?',\n                        'type': 'choice'}},\n 'state': {'ticket': 'I was charged twice for my subscription and want a refund.'}}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/predict\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\ntext = json.dumps(result, ensure_ascii=False, indent=2)\nfilename = \"result.json\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
+    "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve SupersonicLabs/Julia-2@long32k-0.1 --port 8000",
+    "serveNote": ""
   }
 };
