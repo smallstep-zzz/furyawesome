@@ -153,6 +153,20 @@
       "weights_mode": "standalone"
     },
     {
+      "id": "Qwen-Image-2.1",
+      "source": "Qwen/Qwen-Image-2.1",
+      "category": "image",
+      "version": "2026.4.0-qwenimage21-tok1024-fxbx2",
+      "precision": "Mixed",
+      "sdk": "2026.4.0",
+      "license": "Qwen Research License Agreement",
+      "description": "512×512 문장→이미지 · 프롬프트 최대 1,024토큰(64·256·1024 프로필) · NPU 실행 · 원본 체크포인트 참조 · 비상업 연구·평가 전용",
+      "published_on": "2026-12-06",
+      "hf": "https://huggingface.co/softandsweet/qwen-qwen-image-2-1-rngd-fxbex",
+      "usage": "https://huggingface.co/softandsweet/qwen-qwen-image-2-1-rngd-fxbex",
+      "weights_mode": "external"
+    },
+    {
       "id": "rf-detr-base",
       "source": "Roboflow/rf-detr-base",
       "category": "vision",
