@@ -1,17 +1,18 @@
 /* Generated from FuryAwesome web-usage.json. */
 window.furyRunRecipes = {
   "Qwen/Qwen-Image-2.1": {
-    "version": "2026.4.0-qwenimage21-512-fxbx1",
+    "version": "2026.4.0-qwenimage21-tok1024-fxbx2",
     "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Qwen/Qwen-Image-2.1 --sample -o result.png",
     "rerun": "source fury/bin/activate\nfxbx run Qwen/Qwen-Image-2.1 --sample -o result.png",
     "activate": "source fury/bin/activate",
-    "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu\npython -m pip install --upgrade 'fxbx[weights]>=0.9.5' diffusers==0.43.0 furiosa-tcc==2026.4.0 furiosa-torch==2026.4.0 transformers==5.20.2\nfxbx run Qwen/Qwen-Image-2.1 --sample -o result.png",
-    "serve": "fxbx serve Qwen/Qwen-Image-2.1 --port 8000",
-    "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen-Image-2.1 --port 8000",
-    "serveQuick": "source fury/bin/activate\nfxbx serve Qwen/Qwen-Image-2.1 --port 8000",
-    "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\nfrom shutil import copyfile\n\npayload = {'output': './qwen-image-2.1.png',\n 'prompt': 'A photograph of a red fox standing in fresh powder snow at sunrise in a '\n           'quiet birch forest, warm backlight, shallow depth of field, a small '\n           'wooden sign in the snow that reads \"QWEN 2.1\".',\n 'seed': 20261122,\n 'size': 512,\n 'steps': 40}\nfrom tempfile import mkdtemp\noutput_root = Path(mkdtemp(prefix=\"model-output-\", dir=Path.cwd()))\npayload[\"output\"] = str(output_root / 'qwen-image-2.1.png')\n\nrequest = Request(\n    \"http://127.0.0.1:8000/predict\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\nsource = Path(result['image_path'])\noutput = Path('result.png')\nif source.resolve() != output.resolve():\n    copyfile(source, output)\nprint(output.resolve())\ntext = json.dumps(result, ensure_ascii=False, indent=2)\nfilename = \"result.json\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
-    "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu\npython -m pip install --upgrade 'fxbx[weights]>=0.9.5' diffusers==0.43.0 furiosa-tcc==2026.4.0 furiosa-torch==2026.4.0 transformers==5.20.2\nfxbx serve Qwen/Qwen-Image-2.1 --port 8000",
-    "serveNote": ""
+    "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Qwen/Qwen-Image-2.1 --sample -o result.png",
+    "serve": "fxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-fxbx2 --port 8000",
+    "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-fxbx2 --port 8000",
+    "serveQuick": "source fury/bin/activate\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-fxbx2 --port 8000",
+    "python": "from pathlib import Path\nimport base64\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {'prompt': 'A photograph of a red fox standing in fresh powder snow at sunrise in a '\n           'quiet birch forest, warm backlight, shallow depth of field, a small '\n           'wooden sign in the snow that reads \"QWEN 2.1\".',\n 'n': 1,\n 'size': '512x512',\n 'seed': 20261122,\n 'steps': 40}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/v1/images/generations\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\noutput = Path(\"result.png\")\noutput.write_bytes(base64.b64decode(result[\"data\"][0][\"b64_json\"]))\nprint(output.resolve())",
+    "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-fxbx2 --port 8000",
+    "serveNote": "",
+    "openai": "# 추가 설치: python -m pip install openai\nfrom pathlib import Path\nimport base64\nfrom openai import OpenAI\n\nclient = OpenAI(base_url=\"http://127.0.0.1:8000/v1\", api_key=\"fxbx\")  # 로컬 서버는 키를 확인하지 않습니다\nresult = client.images.generate(\n    prompt='A photograph of a red fox standing in fresh powder snow at sunrise in a quiet birch forest, warm backlight, shallow depth of field, a small wooden sign in the snow that reads \"QWEN 2.1\".',\n    n=1, size='512x512',\n    extra_body={'seed': 20261122, 'steps': 40},\n)\noutput = Path(\"result.png\")\noutput.write_bytes(base64.b64decode(result.data[0].b64_json))\nprint(output.resolve())"
   },
   "sentence-transformers/all-MiniLM-L6-v2": {
     "version": "2026.4.0-embed16-fxbx2",

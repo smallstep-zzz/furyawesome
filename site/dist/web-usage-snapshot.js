@@ -3,27 +3,28 @@ window.furyWebUsageSnapshot = {
   "schema_version": 1,
   "models": {
     "Qwen/Qwen-Image-2.1": {
-      "version": "2026.4.0-qwenimage21-512-fxbx1",
-      "author_sha256": "b62c95f5498b7da89b1e9774aeb9ac6c36db96b7c8bcdf5e4ebf741e5b024ee5",
+      "version": "2026.4.0-qwenimage21-tok1024-fxbx2",
+      "author_sha256": "a026669fc1da340a10f7d6de43c063419b350a9922539b5908c86f21fcdeeb47",
       "recipe": {
-        "version": "2026.4.0-qwenimage21-512-fxbx1",
+        "version": "2026.4.0-qwenimage21-tok1024-fxbx2",
         "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Qwen/Qwen-Image-2.1 --sample -o result.png",
         "rerun": "source fury/bin/activate\nfxbx run Qwen/Qwen-Image-2.1 --sample -o result.png",
         "activate": "source fury/bin/activate",
-        "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu\npython -m pip install --upgrade 'fxbx[weights]>=0.9.5' diffusers==0.43.0 furiosa-tcc==2026.4.0 furiosa-torch==2026.4.0 transformers==5.20.2\nfxbx run Qwen/Qwen-Image-2.1 --sample -o result.png",
-        "serve": "fxbx serve Qwen/Qwen-Image-2.1 --port 8000",
-        "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen-Image-2.1 --port 8000",
-        "serveQuick": "source fury/bin/activate\nfxbx serve Qwen/Qwen-Image-2.1 --port 8000",
-        "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\nfrom shutil import copyfile\n\npayload = {'output': './qwen-image-2.1.png',\n 'prompt': 'A photograph of a red fox standing in fresh powder snow at sunrise in a '\n           'quiet birch forest, warm backlight, shallow depth of field, a small '\n           'wooden sign in the snow that reads \"QWEN 2.1\".',\n 'seed': 20261122,\n 'size': 512,\n 'steps': 40}\nfrom tempfile import mkdtemp\noutput_root = Path(mkdtemp(prefix=\"model-output-\", dir=Path.cwd()))\npayload[\"output\"] = str(output_root / 'qwen-image-2.1.png')\n\nrequest = Request(\n    \"http://127.0.0.1:8000/predict\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\nsource = Path(result['image_path'])\noutput = Path('result.png')\nif source.resolve() != output.resolve():\n    copyfile(source, output)\nprint(output.resolve())\ntext = json.dumps(result, ensure_ascii=False, indent=2)\nfilename = \"result.json\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
-        "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0+cpu\npython -m pip install --upgrade 'fxbx[weights]>=0.9.5' diffusers==0.43.0 furiosa-tcc==2026.4.0 furiosa-torch==2026.4.0 transformers==5.20.2\nfxbx serve Qwen/Qwen-Image-2.1 --port 8000",
-        "serveNote": ""
+        "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Qwen/Qwen-Image-2.1 --sample -o result.png",
+        "serve": "fxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-fxbx2 --port 8000",
+        "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-fxbx2 --port 8000",
+        "serveQuick": "source fury/bin/activate\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-fxbx2 --port 8000",
+        "python": "from pathlib import Path\nimport base64\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {'prompt': 'A photograph of a red fox standing in fresh powder snow at sunrise in a '\n           'quiet birch forest, warm backlight, shallow depth of field, a small '\n           'wooden sign in the snow that reads \"QWEN 2.1\".',\n 'n': 1,\n 'size': '512x512',\n 'seed': 20261122,\n 'steps': 40}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/v1/images/generations\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\noutput = Path(\"result.png\")\noutput.write_bytes(base64.b64decode(result[\"data\"][0][\"b64_json\"]))\nprint(output.resolve())",
+        "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-fxbx2 --port 8000",
+        "serveNote": "",
+        "openai": "# 추가 설치: python -m pip install openai\nfrom pathlib import Path\nimport base64\nfrom openai import OpenAI\n\nclient = OpenAI(base_url=\"http://127.0.0.1:8000/v1\", api_key=\"fxbx\")  # 로컬 서버는 키를 확인하지 않습니다\nresult = client.images.generate(\n    prompt='A photograph of a red fox standing in fresh powder snow at sunrise in a quiet birch forest, warm backlight, shallow depth of field, a small wooden sign in the snow that reads \"QWEN 2.1\".',\n    n=1, size='512x512',\n    extra_body={'seed': 20261122, 'steps': 40},\n)\noutput = Path(\"result.png\")\noutput.write_bytes(base64.b64decode(result.data[0].b64_json))\nprint(output.resolve())"
       },
       "introduction": {
-        "title": "문장을 512×512 이미지로 만드는 연구용 실행 패키지",
-        "about": "원하는 장면을 영어 문장으로 입력하면 PNG 이미지를 만듭니다. Qwen-Image-2.1의 원본 체크포인트를 참조하는 Fury Image Replay 2.1이며, 현재 공개한 프로필은 512×512·40스텝·배치 1·CFG 없음입니다. 이미지 편집과 1024 출력은 이 릴리스에 포함하지 않습니다.",
-        "use": "문장으로 장면·구도·조명을 지정하는 이미지 생성 연구와 평가에 사용하세요. 시스템 메시지를 제외한 입력은 최대 64토큰입니다. 원본 Qwen Research License에 따라 비상업 연구·평가 전용입니다. 첫 실행에는 패키지 약 148MB 외에 원본 가중치 다운로드·캐시 공간이 필요합니다.",
-        "performance": "3번 RNGD의 프로파일링 포함 요청 시간은 약 54~59초였고, 그중 40스텝 계산은 약 25초였습니다. 최초 상주 모델 적재 약 22초는 별도입니다. 5번 새 프로세스의 다운로드 캐시 사용·적재·샘플 실행 총시간은 약 100초였습니다. 세 문장의 CPU 기준 RGB PSNR은 40.78 / 49.94 / 29.42dB였으며 육안 비교를 마쳤습니다. 공식 추적에서 SDK CPU 폴백과 관찰된 재컴파일은 0건이었습니다. 작은 수용 테스트의 결과이며 범용 품질 벤치마크는 아닙니다.",
-        "version": "2026.4.0-qwenimage21-512-fxbx1"
+        "title": "문장을 512×512 이미지로 만드는 연구용 실행 패키지 (프롬프트 최대 1,024토큰)",
+        "about": "원하는 장면을 영어 문장으로 입력하면 PNG 이미지를 만듭니다. Qwen-Image-2.1의 원본 체크포인트를 참조하는 Fury Image Replay 2.1이며, 공개한 프로필은 512×512·40스텝·배치 1·CFG 없음입니다. 이미지 편집과 512 외 해상도는 포함하지 않습니다.",
+        "use": "문장으로 장면·구도·조명을 길게 지정하는 이미지 생성 연구와 평가에 사용하세요. 시스템 메시지를 제외한 입력은 최대 1,024토큰이며, 요청마다 64·256·1024토큰 프로필 중 들어맞는 가장 작은 것을 씁니다. 1,024토큰을 넘으면 잘라내지 않고 오류로 거절하고, 1,025토큰 이상은 검증하지 않았습니다. 원본 Qwen Research License에 따라 비상업 연구·평가 전용입니다. 첫 실행에는 패키지 약 235MB 외에 원본 가중치 다운로드·캐시 공간이 필요합니다.",
+        "performance": "새 프로세스에서 패키지 예제를 실행한 첫 요청은 약 71초, 두 번째는 약 50초였고(다른 작업이 함께 도는 서버), 공식 NPU Task는 약 70만 개, SDK CPU 폴백과 재컴파일은 0건이었습니다. 이전 측정으로 1,024토큰 요청은 약 80초였습니다. 원본 CPU 파이프라인과 같은 seed·노이즈로 비교한 RGB PSNR은 짧은 프롬프트 샘플 40.66dB, 256토큰 38.2dB, 1,024토큰 19.66dB입니다. 1,024토큰은 BF16 계산 차이가 커져 CPU 텍스트 인코더만 FP32로 바꿔도 16.45dB 수준이라 그 범위 안으로 보았고 육안으로 같은 장면을 확인했습니다. 작은 수용 테스트의 결과이며 범용 품질 벤치마크는 아닙니다. HTTP 서빙(fxbx serve, fxbx 0.10.9)은 검증했습니다. 짧은 요청과 1,024토큰 요청이 각각 약 70초에 처리됐고, 1,025토큰 요청은 400으로 거절된 뒤에도 다음 요청이 정상 처리됩니다.",
+        "version": "2026.4.0-qwenimage21-tok1024-fxbx2"
       }
     },
     "sentence-transformers/all-MiniLM-L6-v2": {
