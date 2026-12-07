@@ -4,9 +4,8 @@
     "image": "이미지 생성",
     "vision": "컴퓨터 비전",
     "3d": "3D 생성",
-    "decision": "의사결정",
+    "decision": "언어모델",
     "embedding": "임베딩",
-    "text": "텍스트",
     "audio": "오디오",
     "upscale": "초해상화",
     "other": "기타"
@@ -169,7 +168,7 @@
     {
       "id": "Qwen4-35B-A3B",
       "source": "Qwen/Qwen4-35B-A3B",
-      "category": "text",
+      "category": "decision",
       "version": "ctx96k-0.1",
       "precision": "Mixed",
       "sdk": "2026.4.0",

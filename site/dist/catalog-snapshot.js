@@ -4,9 +4,8 @@ window.furyCatalogSnapshot = {
     "image": "이미지 생성",
     "vision": "컴퓨터 비전",
     "3d": "3D 생성",
-    "decision": "의사결정",
+    "decision": "언어모델",
     "embedding": "임베딩",
-    "text": "텍스트",
     "audio": "오디오",
     "upscale": "초해상화",
     "other": "기타"
@@ -27,15 +26,15 @@ window.furyCatalogSnapshot = {
       "weights_mode": "external"
     },
     {
-      "id": "YOLO26n",
+      "id": "YOLO26n-BF16",
       "source": "ultralytics/assets",
       "category": "vision",
-      "version": "2026.4.0-yolo26n-coarse10-fxbx2",
-      "precision": "FP32",
+      "version": "2026.4.0-yolo26n-bf16-r2",
+      "precision": "BF16",
       "sdk": "2026.4.0",
       "license": "AGPL-3.0",
-      "description": "사진에서 사람·차량 등 80종 물체 탐지 · 단일 RNGD · 640px 연속 입력 56–58 FPS",
-      "published_on": "2026-11-26",
+      "description": "사진에서 사람·차량 등 80종 물체 탐지 · BF16 · 단일 RNGD · 640px 연속 입력 약 97 FPS",
+      "published_on": "2026-12-01",
       "hf": "https://huggingface.co/softandsweet/ultralytics-yolo26n-rngd-fxbx",
       "usage": "https://github.com/smallstep-zzz/furyawesome/blob/main/usage/assets.md",
       "weights_mode": "standalone"
@@ -97,6 +96,20 @@ window.furyCatalogSnapshot = {
       "weights_mode": "external"
     },
     {
+      "id": "Julia-2",
+      "source": "SupersonicLabs/Julia-2",
+      "category": "decision",
+      "version": "long32k-0.1",
+      "precision": "BF16",
+      "sdk": "2026.4.0",
+      "license": "Apache-2.0",
+      "description": "Julia-2 decision model (text/JSON path) on Furiosa RNGD: option probabilities for typed questions, BF16, prompts up to 32768 tokens (longer prompts are rejected, not truncated).",
+      "published_on": "2026-12-05",
+      "hf": "https://huggingface.co/softandsweet/julia-2-bf16-long32k-rngd-fxbx",
+      "usage": "https://huggingface.co/softandsweet/julia-2-bf16-long32k-rngd-fxbx",
+      "weights_mode": "standalone"
+    },
+    {
       "id": "laya-typed-decisions",
       "source": "convaiinnovations/laya-typed-decisions",
       "category": "decision",
@@ -142,15 +155,29 @@ window.furyCatalogSnapshot = {
       "id": "Qwen-Image-2.1",
       "source": "Qwen/Qwen-Image-2.1",
       "category": "image",
-      "version": "2026.4.0-qwenimage21-512-fxbx1",
+      "version": "2026.4.0-qwenimage21-tok1024-fxbx2",
       "precision": "Mixed",
       "sdk": "2026.4.0",
       "license": "Qwen Research License Agreement",
-      "description": "512×512 문장→이미지 · 병합 TCL NPU 실행 · 원본 체크포인트 참조 · 비상업 연구·평가 전용",
-      "published_on": "2026-11-24",
+      "description": "512×512 문장→이미지 · 프롬프트 최대 1,024토큰(64·256·1024 프로필) · NPU 실행 · 원본 체크포인트 참조 · 비상업 연구·평가 전용",
+      "published_on": "2026-12-06",
       "hf": "https://huggingface.co/softandsweet/qwen-qwen-image-2-1-rngd-fxbex",
       "usage": "https://huggingface.co/softandsweet/qwen-qwen-image-2-1-rngd-fxbex",
       "weights_mode": "external"
+    },
+    {
+      "id": "Qwen4-35B-A3B",
+      "source": "Qwen/Qwen4-35B-A3B",
+      "category": "decision",
+      "version": "ctx96k-0.1",
+      "precision": "Mixed",
+      "sdk": "2026.4.0",
+      "license": "apache-2.0",
+      "description": "Qwen4-35B-A3B 텍스트 생성, RNGD 1장, 입력+출력 최대 98304토큰. 첫 실행에 원본 파일 약 42GB를 추가로 받습니다.",
+      "published_on": "2026-12-07",
+      "hf": "https://huggingface.co/softandsweet/qwen4-35b-a3b-ctx96k-rngd-fxbx",
+      "usage": "https://huggingface.co/softandsweet/qwen4-35b-a3b-ctx96k-rngd-fxbx",
+      "weights_mode": "mixed"
     },
     {
       "id": "rf-detr-base",
@@ -167,18 +194,18 @@ window.furyCatalogSnapshot = {
       "weights_mode": "external"
     },
     {
-      "id": "rf-detr-nano",
+      "id": "RF-DETR-Nano-BF16",
       "source": "Roboflow/rf-detr-nano",
       "category": "vision",
-      "version": "2026.4.0-nano384-fxbx2-grouped",
-      "precision": "FP32",
+      "version": "2026.4.0-bf16-384-dag3-fxbx1",
+      "precision": "BF16",
       "sdk": "2026.4.0",
       "license": "Apache-2.0",
-      "description": "384×384 FP32 객체 탐지 · 레이어 구간 병합 · 반복 추론 약 0.21초",
-      "published_on": "2026-11-25",
-      "hf": "https://huggingface.co/softandsweet/roboflow-rf-detr-nano-rngd-fxbx",
+      "description": "384×384 객체 탐지 · BF16 · 컴파일된 SDK 유닛 3개를 NPU 위에서 연결 실행 · COCO val2017 AP 48.04(원본 FP32 48.02) · 신경망 약 3.9ms(이전 BF16 약 19ms)",
+      "published_on": "2026-11-29",
+      "hf": "https://huggingface.co/softandsweet/roboflow-rf-detr-nano-bf16-rngd-fxbx",
       "usage": "https://github.com/smallstep-zzz/furyawesome/blob/main/usage/rf-detr-nano.md",
-      "weights_mode": "external"
+      "weights_mode": "standalone"
     },
     {
       "id": "rf-detr-seg-nano",

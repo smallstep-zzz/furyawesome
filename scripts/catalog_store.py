@@ -16,9 +16,8 @@ CATEGORIES = {
     'image': '이미지 생성',
     'vision': '컴퓨터 비전',
     '3d': '3D 생성',
-    'decision': '의사결정',
+    'decision': '언어모델',
     'embedding': '임베딩',
-    'text': '텍스트',
     'audio': '오디오',
     'upscale': '초해상화',
     'other': '기타',
@@ -109,7 +108,7 @@ def classify(entry):
         ('audio', r'audio|speech|asr|tts'),
         ('image', r'image.generation|text.to.image|image.to.image'),
         ('vision', r'computer.vision|image.classification|object.detection|segmentation'),
-        ('text', r'\bllm\b|text.generation|language.model|chat'),
+        ('decision', r'\bllm\b|text.generation|language.model|chat'),
     ):
         if re.search(pattern, text):
             return key
