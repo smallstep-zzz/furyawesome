@@ -167,6 +167,20 @@
       "weights_mode": "external"
     },
     {
+      "id": "Qwen4-35B-A3B",
+      "source": "Qwen/Qwen4-35B-A3B",
+      "category": "text",
+      "version": "ctx96k-0.1",
+      "precision": "Mixed",
+      "sdk": "2026.4.0",
+      "license": "apache-2.0",
+      "description": "Qwen4-35B-A3B 텍스트 생성, RNGD 1장, 입력+출력 최대 98304토큰. 첫 실행에 원본 파일 약 42GB를 추가로 받습니다.",
+      "published_on": "2026-12-07",
+      "hf": "https://huggingface.co/softandsweet/qwen4-35b-a3b-ctx96k-rngd-fxbx",
+      "usage": "https://huggingface.co/softandsweet/qwen4-35b-a3b-ctx96k-rngd-fxbx",
+      "weights_mode": "mixed"
+    },
+    {
       "id": "rf-detr-base",
       "source": "Roboflow/rf-detr-base",
       "category": "vision",
