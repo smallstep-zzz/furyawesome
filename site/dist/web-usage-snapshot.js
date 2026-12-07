@@ -429,6 +429,30 @@ window.furyWebUsageSnapshot = {
         "performance": "단일 RNGD에서 첫 실행은 모델 적재·준비에 약 3.6분 걸립니다. 적재 뒤 짧은 입력 한 건은 약 0.1~0.7초, 8203토큰 입력에 질문 2개는 약 13초였습니다. 앞부분은 64토큰 묶음으로 처리해 약 4k토큰 7초, 8k 12초, 16k 25초, 32k 61초(청크 구간만, 측정)이고, 남는 토큰과 질문별 꼬리는 토큰당 약 85ms로 하나씩 처리해 최대 약 5초가 더해집니다. 확률은 CPU fp32 기준과 짧은 입력에서 최대 0.0019, 8203토큰 입력에서 최대 0.0049 차이였습니다. 읽기 헤드는 BF16이며(원본은 fp32) 패키지 경로의 최장 검증 입력은 8203토큰, 32769토큰은 청크 런타임 단독 측정입니다. CPU 폴백과 실행 중 컴파일은 없으며 HTTP 서빙(fxbx serve, fxbx 0.10.10 이상)은 검증했습니다. 32,542토큰 요청이 약 47초, 21,142토큰 요청이 약 24초에 처리됐고, 32768토큰을 넘는 요청은 잘라내지 않고 400으로 거절합니다. fxbx 0.10.9 이하에서는 서버가 요청 본문을 64KiB(약 14,000토큰)로 제한하므로 fxbx를 최신으로 올려 쓰세요.",
         "version": "long32k-0.1"
       }
+    },
+    "Qwen/Qwen4-35B-A3B": {
+      "version": "ctx96k-0.1",
+      "author_sha256": "c554f813c97d37ab81fb129492e12f1bb58b0982a97cf06a49b9209dce234608",
+      "recipe": {
+        "version": "ctx96k-0.1",
+        "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Qwen/Qwen4-35B-A3B --sample",
+        "rerun": "source fury/bin/activate\nfxbx run Qwen/Qwen4-35B-A3B --sample",
+        "activate": "source fury/bin/activate",
+        "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Qwen/Qwen4-35B-A3B --sample",
+        "serve": "fxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.1 --port 8000",
+        "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.1 --port 8000",
+        "serveQuick": "source fury/bin/activate\nfxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.1 --port 8000",
+        "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {'model': 'Qwen/Qwen4-35B-A3B',\n 'messages': [{'content': 'What is 2+2? Reply briefly.', 'role': 'user'}]}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/v1/chat/completions\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\ntext = result[\"choices\"][0][\"message\"][\"content\"]\nfilename = \"result.txt\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
+        "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.1 --port 8000",
+        "serveNote": ""
+      },
+      "introduction": {
+        "title": "긴 글을 읽고 생각한 뒤 답하는 대화 모델이에요.",
+        "about": "Alibaba Qwen 팀의 Qwen4-35B-A3B(전문가 혼합 방식, 총 35B 중 토큰당 약 3B 사용)를 Furiosa RNGD 한 장에서 실행합니다. 답하기 전에 추론 과정을 먼저 씁니다. 라이선스는 Apache-2.0입니다.",
+        "use": "텍스트 대화만 지원합니다. 입력과 출력 합이 98304토큰 이하여야 하고 한 번에 한 요청을 처리합니다. 추론이 출력 토큰을 먼저 쓰므로 HTTP 요청에는 max_tokens를 수백 이상으로 지정하세요(기본 32). 첫 실행에는 패키지 약 36GB와 원본 파일 약 42GB를 받습니다.",
+        "performance": "프롬프트 처리와 생성 모두 토큰당 약 40ms입니다(RNGD 1장). 긴 프롬프트의 첫 요청은 길이에 비례해 오래 걸리고, 같은 앞부분을 다시 보내면 저장한 상태를 재사용합니다.",
+        "version": "ctx96k-0.1"
+      }
     }
   }
 };
