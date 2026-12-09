@@ -2,27 +2,28 @@
   "schema_version": 1,
   "models": {
     "Qwen/Qwen-Image-2.1": {
-      "version": "2026.4.0-qwenimage21-tok1024-lora-fxbx3",
-      "author_sha256": "2d18bb87acb91ec69a40d775ac708d9dfce2caab54435019971ca655eb3c6d7a",
+      "version": "2026.4.0-qwenimage21-tok1024-lora-fxbx4",
+      "author_sha256": "c32600d6001911c987cfcf123d9fe4c8c5de5d19e13a8ef7c57519bca0463656",
       "recipe": {
-        "version": "2026.4.0-qwenimage21-tok1024-lora-fxbx3",
+        "version": "2026.4.0-qwenimage21-tok1024-lora-fxbx4",
         "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Qwen/Qwen-Image-2.1 --sample -o result.png",
         "rerun": "source fury/bin/activate\nfxbx run Qwen/Qwen-Image-2.1 --sample -o result.png",
         "activate": "source fury/bin/activate",
         "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Qwen/Qwen-Image-2.1 --sample -o result.png",
-        "serve": "fxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-lora-fxbx3 --port 8000",
-        "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-lora-fxbx3 --port 8000",
-        "serveQuick": "source fury/bin/activate\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-lora-fxbx3 --port 8000",
-        "python": "import json\nfrom pathlib import Path\nfrom urllib.request import Request, urlopen\n\noutput = Path(\"result.png\").resolve()\npayload = {\"prompt\": 'A photograph of a red fox standing in fresh powder snow at sunrise in a quiet birch forest, '\n                     'warm backlight, shallow depth of field, a small wooden sign in the snow that reads \"QWEN 2.1\".',\n           \"output\": str(output), \"size\": 512, \"steps\": 40, \"seed\": 20261122}\nrequest = Request(\"http://127.0.0.1:8000/predict\", data=json.dumps(payload).encode(),\n                  headers={\"Content-Type\": \"application/json\"})\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\nprint(result[\"image_path\"])",
-        "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-lora-fxbx3 --port 8000",
-        "serveNote": ""
+        "serve": "fxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-lora-fxbx4 --port 8000",
+        "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-lora-fxbx4 --port 8000",
+        "serveQuick": "source fury/bin/activate\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-lora-fxbx4 --port 8000",
+        "python": "from pathlib import Path\nimport base64\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {'prompt': 'A photograph of a red fox standing in fresh powder snow at sunrise in a '\n           'quiet birch forest, warm backlight, shallow depth of field, a small '\n           'wooden sign in the snow that reads \"QWEN 2.1\".',\n 'n': 1,\n 'size': '512x512',\n 'seed': 20261122,\n 'steps': 40}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/v1/images/generations\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\noutput = Path(\"result.png\")\noutput.write_bytes(base64.b64decode(result[\"data\"][0][\"b64_json\"]))\nprint(output.resolve())",
+        "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen-Image-2.1@2026.4.0-qwenimage21-tok1024-lora-fxbx4 --port 8000",
+        "serveNote": "",
+        "openai": "# 추가 설치: python -m pip install openai\nfrom pathlib import Path\nimport base64\nfrom openai import OpenAI\n\nclient = OpenAI(base_url=\"http://127.0.0.1:8000/v1\", api_key=\"fxbx\")  # 로컬 서버는 키를 확인하지 않습니다\nresult = client.images.generate(\n    prompt='A photograph of a red fox standing in fresh powder snow at sunrise in a quiet birch forest, warm backlight, shallow depth of field, a small wooden sign in the snow that reads \"QWEN 2.1\".',\n    n=1, size='512x512',\n    extra_body={'seed': 20261122, 'steps': 40},\n)\noutput = Path(\"result.png\")\noutput.write_bytes(base64.b64decode(result.data[0].b64_json))\nprint(output.resolve())"
       },
       "introduction": {
         "title": "문장을 512×512 이미지로 만드는 연구용 실행 패키지 (프롬프트 최대 1,024토큰)",
         "about": "원하는 장면을 영어 문장으로 입력하면 PNG 이미지를 만듭니다. Qwen-Image-2.1의 원본 체크포인트를 참조하는 Fury Image Replay 2.1이며, 공개한 프로필은 512×512·40스텝·배치 1·CFG 없음입니다. 이미지 편집과 512 외 해상도는 포함하지 않습니다.",
         "use": "문장으로 장면·구도·조명을 길게 지정하는 이미지 생성 연구와 평가에 사용하세요. 시스템 메시지를 제외한 입력은 최대 1,024토큰이며, 요청마다 64·256·1024토큰 프로필 중 들어맞는 가장 작은 것을 씁니다. 1,024토큰을 넘으면 잘라내지 않고 오류로 거절하고, 1,025토큰 이상은 검증하지 않았습니다. 원본 Qwen Research License에 따라 비상업 연구·평가 전용입니다. 첫 실행에는 패키지 약 235MB 외에 원본 가중치 다운로드·캐시 공간이 필요합니다. 서빙 화면의 \"선별한 LoRA\"에서 Hugging Face LoRA를 가져와 한 요청에 하나씩 적용할 수 있습니다. 합친 가중치를 호스트 RAM에 약 13GiB 보관하고, LoRA를 켜거나 끄는 요청은 더 느립니다. LoRA는 각자의 라이선스를 따릅니다.",
-        "performance": "아래 수치 중 PSNR과 1,024토큰 측정은 같은 컴파일 계획을 쓰는 이전 릴리스의 값입니다. 새 프로세스에서 패키지 예제를 실행한 첫 요청은 약 71초, 두 번째는 약 50초였고(다른 작업이 함께 도는 서버), 공식 NPU Task는 약 70만 개, SDK CPU 폴백과 재컴파일은 0건이었습니다. 이전 측정으로 1,024토큰 요청은 약 80초였습니다. 원본 CPU 파이프라인과 같은 seed·노이즈로 비교한 RGB PSNR은 짧은 프롬프트 샘플 40.66dB, 256토큰 38.2dB, 1,024토큰 19.66dB입니다. 1,024토큰은 BF16 계산 차이가 커져 CPU 텍스트 인코더만 FP32로 바꿔도 16.45dB 수준이라 그 범위 안으로 보았고 육안으로 같은 장면을 확인했습니다. 작은 수용 테스트의 결과이며 범용 품질 벤치마크는 아닙니다. HTTP 서빙(fxbx serve, fxbx 0.10.9)은 검증했습니다. 짧은 요청과 1,024토큰 요청이 각각 약 70초에 처리됐고, 1,025토큰 요청은 400으로 거절된 뒤에도 다음 요청이 정상 처리됩니다. 이번 릴리스는 fxbx 0.10.15에서 /predict 서빙을 확인했고, LoRA 첫 요청은 약 83초, 같은 LoRA 반복은 약 51초였습니다. OpenAI 호환 이미지 경로(/v1/images/generations)는 이 패키지에서 동작하지 않습니다.",
-        "version": "2026.4.0-qwenimage21-tok1024-lora-fxbx3"
+        "performance": "아래 수치 중 PSNR과 1,024토큰 측정은 같은 컴파일 계획을 쓰는 이전 릴리스의 값입니다. 새 프로세스에서 패키지 예제를 실행한 첫 요청은 약 71초, 두 번째는 약 50초였고(다른 작업이 함께 도는 서버), 공식 NPU Task는 약 70만 개, SDK CPU 폴백과 재컴파일은 0건이었습니다. 이전 측정으로 1,024토큰 요청은 약 80초였습니다. 원본 CPU 파이프라인과 같은 seed·노이즈로 비교한 RGB PSNR은 짧은 프롬프트 샘플 40.66dB, 256토큰 38.2dB, 1,024토큰 19.66dB입니다. 1,024토큰은 BF16 계산 차이가 커져 CPU 텍스트 인코더만 FP32로 바꿔도 16.45dB 수준이라 그 범위 안으로 보았고 육안으로 같은 장면을 확인했습니다. 작은 수용 테스트의 결과이며 범용 품질 벤치마크는 아닙니다. HTTP 서빙(fxbx serve, fxbx 0.10.9)은 검증했습니다. 짧은 요청과 1,024토큰 요청이 각각 약 70초에 처리됐고, 1,025토큰 요청은 400으로 거절된 뒤에도 다음 요청이 정상 처리됩니다. 이번 릴리스는 fxbx 0.10.15에서 /predict와 OpenAI 호환 /v1/images/generations 서빙을 확인했고, LoRA 첫 요청은 약 83초, 같은 LoRA 반복은 약 51초였습니다.",
+        "version": "2026.4.0-qwenimage21-tok1024-lora-fxbx4"
       }
     },
     "sentence-transformers/all-MiniLM-L6-v2": {
