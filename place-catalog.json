@@ -155,7 +155,7 @@
       "id": "Qwen-Image-2.1",
       "source": "Qwen/Qwen-Image-2.1",
       "category": "image",
-      "version": "2026.4.0-qwenimage21-tok1024-lora-fxbx3",
+      "version": "2026.4.0-qwenimage21-tok1024-lora-fxbx4",
       "precision": "Mixed",
       "sdk": "2026.4.0",
       "license": "Qwen Research License Agreement",
