@@ -198,19 +198,22 @@ window.furyLorasSnapshot = {
         "카드 미리보기는 추가 realism/noise/grain/color 처리 포함; LoRA만으로 동일 결과 보장 안 됨.",
         "강도0.8 초과시 너무 부드러워짐. 복잡한 배경이 뭉개질 수 있음.",
         "Qwen Image 2.1 Non-Turbo용; 이전 Qwen Image/Edit/Turbo와 교차호환 근거 없음.",
-        "스타일 변화 실증은 작성자 카드이며 RNGD 실행 미검증.",
-        "비상업 연구용 라이선스입니다. 이 게시 패키지의 LoRA 실행 연결은 미검증입니다."
+        "스타일 변화 실증은 작성자 카드 기준입니다.",
+        "비상업 연구용 라이선스입니다.",
+        "RNGD에서 적용·해제를 확인했습니다(2026-12-09). 스타일 품질은 평가하지 않았습니다."
       ],
       "trigger": "p0laroid",
       "example_prompt": "p0laroid, a ginger cat asleep on a teal vinyl booth in a rain-soaked late-night diner, direct flash, warm tungsten light, soft film grain, faded cyan shadows, white instant-film border",
       "strength": 0.7,
-      "status": "candidate",
+      "status": "verified_npu",
       "kind": "style",
       "references": [
         "https://huggingface.co/SEEDRAAI/Qwen-Image-2.1-LoRA-Polaroid/blob/6bc9554265bd638a1167682c04a1802eb3c57ac0/README.md"
       ],
-      "checked_on": "2026-11-25",
-      "evidence": []
+      "checked_on": "2026-12-09",
+      "evidence": [
+        "https://github.com/smallstep-zzz/furyawesome/blob/main/usage/lora-validation-20261209-qwen21.md"
+      ]
     },
     {
       "id": "toy-face",
