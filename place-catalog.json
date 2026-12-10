@@ -267,7 +267,7 @@
       "id": "Unlimited-SVG-BF16",
       "source": "baidu/Unlimited-SVG",
       "category": "image",
-      "version": "2026.4.0-bf16-1024-kv32k-fxbx3",
+      "version": "2026.4.0-bf16-1024-kv32k-fxbx4",
       "precision": "BF16",
       "sdk": "2026.4.0",
       "license": "MIT",
