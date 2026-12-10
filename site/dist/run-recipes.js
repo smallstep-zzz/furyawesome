@@ -242,5 +242,18 @@ window.furyRunRecipes = {
     "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {'model': 'Qwen/Qwen4-35B-A3B',\n 'messages': [{'content': 'What is 2+2? Reply briefly.', 'role': 'user'}]}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/v1/chat/completions\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\ntext = result[\"choices\"][0][\"message\"][\"content\"]\nfilename = \"result.txt\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
     "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.1 --port 8000",
     "serveNote": ""
+  },
+  "baidu/Unlimited-SVG": {
+    "version": "2026.4.0-bf16-1024-kv32k-fxbx1",
+    "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Unlimited-SVG-BF16 --sample",
+    "rerun": "source fury/bin/activate\nfxbx run Unlimited-SVG-BF16 --sample",
+    "activate": "source fury/bin/activate",
+    "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Unlimited-SVG-BF16 --sample",
+    "serve": "fxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx1 --port 8000",
+    "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx1 --port 8000",
+    "serveQuick": "source fury/bin/activate\nfxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx1 --port 8000",
+    "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\nfrom zipfile import ZipFile\nfrom fxbex.hub import resolve_package\n\nwith ZipFile(resolve_package('Unlimited-SVG-BF16')) as package:\n    Path('input-1-sample.png').write_bytes(package.read('assets/sample.png'))\n\npayload = {'image': str(Path('input-1-sample.png').resolve()), 'max_new_tokens': 4096}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/predict\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\ntext = json.dumps(result, ensure_ascii=False, indent=2)\nfilename = \"result.json\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
+    "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx1 --port 8000",
+    "serveNote": ""
   }
 };
