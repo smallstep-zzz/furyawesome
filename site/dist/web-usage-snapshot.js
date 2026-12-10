@@ -455,27 +455,27 @@ window.furyWebUsageSnapshot = {
       }
     },
     "baidu/Unlimited-SVG": {
-      "version": "2026.4.0-bf16-1024-kv32k-fxbx3",
-      "author_sha256": "12e9d65e9bf9aead13861584cb8c666050e013c7727fb01fd5b62a58d46c1433",
+      "version": "2026.4.0-bf16-1024-kv32k-fxbx4",
+      "author_sha256": "f550df895e4f59fc281a0106f2b78ec3cb5be50f4d0f5a0b6aa562d7c9048476",
       "recipe": {
-        "version": "2026.4.0-bf16-1024-kv32k-fxbx3",
-        "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Unlimited-SVG-BF16 --sample -o result.png",
-        "rerun": "source fury/bin/activate\nfxbx run Unlimited-SVG-BF16 --sample -o result.png",
+        "version": "2026.4.0-bf16-1024-kv32k-fxbx4",
+        "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Unlimited-SVG-BF16 --sample -o result.svg",
+        "rerun": "source fury/bin/activate\nfxbx run Unlimited-SVG-BF16 --sample -o result.svg",
         "activate": "source fury/bin/activate",
-        "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Unlimited-SVG-BF16 --sample -o result.png",
-        "serve": "fxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx3 --port 8000",
-        "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx3 --port 8000",
-        "serveQuick": "source fury/bin/activate\nfxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx3 --port 8000",
-        "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\nfrom shutil import copyfile\nfrom zipfile import ZipFile\nfrom fxbex.hub import resolve_package\n\nwith ZipFile(resolve_package('Unlimited-SVG-BF16')) as package:\n    Path('input-1-sample.png').write_bytes(package.read('assets/sample.png'))\n\npayload = {'image': str(Path('input-1-sample.png').resolve()), 'max_new_tokens': 4096}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/predict\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\nsource = Path(result['image_path'])\noutput = Path('result.png')\nif source.resolve() != output.resolve():\n    copyfile(source, output)\nprint(output.resolve())\ntext = json.dumps(result, ensure_ascii=False, indent=2)\nfilename = \"result.json\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
-        "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx3 --port 8000",
+        "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Unlimited-SVG-BF16 --sample -o result.svg",
+        "serve": "fxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx4 --port 8000",
+        "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx4 --port 8000",
+        "serveQuick": "source fury/bin/activate\nfxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx4 --port 8000",
+        "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\nfrom shutil import copyfile\nfrom zipfile import ZipFile\nfrom fxbex.hub import resolve_package\n\nwith ZipFile(resolve_package('Unlimited-SVG-BF16')) as package:\n    Path('input-1-sample.png').write_bytes(package.read('assets/sample.png'))\n\npayload = {'image': str(Path('input-1-sample.png').resolve()), 'max_new_tokens': 30000}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/predict\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\nsource = Path(result['image_path'])\noutput = Path('result.svg')\nif source.resolve() != output.resolve():\n    copyfile(source, output)\nprint(output.resolve())\ntext = json.dumps(result, ensure_ascii=False, indent=2)\nfilename = \"result.json\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
+        "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve baidu/Unlimited-SVG@2026.4.0-bf16-1024-kv32k-fxbx4 --port 8000",
         "serveNote": ""
       },
       "introduction": {
         "title": "Unlimited-SVG · BF16 이미지→SVG (장치 연결형)",
-        "about": "이미지를 넣으면 그 이미지를 다시 그리는 SVG 코드를 생성합니다(원본 baidu/Unlimited-SVG, MIT). 이미지는 회색으로 채워 1024×1024로 맞추고, 프롬프트는 원본과 같은 `<image> SVG:` 고정, greedy 생성, 배치 1입니다. SAM 비전 인코더·CLIP+projector·DeepSeek-V2 MoE 언어 모델(KV 32,768)을 컴파일된 SDK 유닛 27개로 나눠 RNGD NPU 한 장에서 이어 실행합니다. 토큰화·임베딩 조회·이미지 행 배치·마스크·argmax는 호스트가 처리합니다. 모델 가중치는 패키지에 넣지 않고, 처음 적재할 때 원본 체크포인트를 받아 그대로(MoE 전문가는 쌓아서) NPU에 올립니다.",
-        "use": "검증 환경: Python 3.11.18, Furiosa Torch/TCC 2026.4.0, Torch 2.10.0+cpu, fxbX 0.10.18. 패키지는 약 0.18GB이고, 처음 적재할 때 원본 baidu/Unlimited-SVG@b6398465 체크포인트(6.7GB)를 Hugging Face 캐시로 받아 SHA-256을 확인합니다. HTTP의 image는 서버에 있는 이미지의 절대 경로입니다. max_new_tokens는 1..32,492(KV 32,768에서 프롬프트 276토큰 제외)이며 넘으면 HTTP 400으로 거절하고 같은 서버에서 다음 요청은 정상 처리됩니다. 결과의 svg는 생성된 첫 <svg>…</svg>이고, SVG가 파싱되면 그 파일 경로 image_path도 돌려줍니다. NPU 메모리를 약 6.4GB(가중치, prefill·decode 공유) + KV 캐시 최대 약 3.8GB 씁니다.",
+        "about": "이미지를 넣으면 그 이미지를 다시 그리는 SVG 코드를 생성합니다(원본 baidu/Unlimited-SVG, MIT). 이미지는 회색으로 채워 1024×1024로 맞추고(원본 README 예시는 2048×2048이라 작은 글씨·가는 선은 덜 담길 수 있음), 프롬프트는 원본과 같은 `<image> SVG:` 고정, greedy 생성, 배치 1입니다. SAM 비전 인코더·CLIP+projector·DeepSeek-V2 MoE 언어 모델(KV 32,768)을 컴파일된 SDK 유닛 27개로 나눠 RNGD NPU 한 장에서 이어 실행합니다. 토큰화·임베딩 조회·이미지 행 배치·마스크·argmax는 호스트가 처리합니다. 모델 가중치는 패키지에 넣지 않고, 처음 적재할 때 원본 체크포인트를 받아 그대로(MoE 전문가는 쌓아서) NPU에 올립니다.",
+        "use": "검증 환경: Python 3.11.18, Furiosa Torch/TCC 2026.4.0, Torch 2.10.0+cpu, fxbX 0.10.20. 패키지는 약 0.18GB이고, 처음 적재할 때 원본 baidu/Unlimited-SVG@b6398465 체크포인트(6.7GB)를 Hugging Face 캐시로 받아 SHA-256을 확인합니다. HTTP의 image는 서버에 있는 이미지의 절대 경로입니다. max_new_tokens는 1..32,492(KV 32,768에서 프롬프트 276토큰 제외)이며 원본 README는 복잡한 이미지에 1만 토큰 이상이 필요할 수 있다며 30,000을 쓰고, 예제도 30,000입니다. 넘으면 HTTP 400으로 거절하고 같은 서버에서 다음 요청은 정상 처리됩니다. 결과의 svg는 생성된 첫 <svg>…</svg>이고, SVG가 파싱되면 그 파일 경로 image_path도 돌려주며, fxbx run -o result.svg로 바로 저장됩니다(fxbx 0.10.20 이상). NPU 메모리를 약 6.4GB(가중치, prefill·decode 공유) + KV 캐시 최대 약 3.8GB 씁니다.",
         "performance": "동봉 샘플(logo.png) 한 장 기준. fxbx serve 상주 HTTP: 요청당 약 26~27초(2,309토큰, 생성 토큰당 약 11ms, 비전·prefill 약 1초 포함), 2회 측정. 패키지와 원본 체크포인트가 캐시에 있을 때 서버 준비 약 20초이며, 처음에는 원본 6.7GB 다운로드 시간이 더해집니다. 같은 서버의 다른 작업에 따라 변합니다. 샘플은 2,309토큰에서 종료 토큰으로 끝나고 SVG가 XML로 파싱되며, 가중치를 내장했던 이전 릴리스와 같은 SVG를 냅니다. 원본 HF 모델(BF16 CPU, greedy)과는 앞 58토큰이 같고 이후 색상 숫자 등 근소한 차이로 갈라집니다. 다른 이미지·품질 지표는 검증하지 않았습니다.",
-        "version": "2026.4.0-bf16-1024-kv32k-fxbx3"
+        "version": "2026.4.0-bf16-1024-kv32k-fxbx4"
       }
     }
   }
