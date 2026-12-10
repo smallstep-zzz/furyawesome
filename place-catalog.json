@@ -267,15 +267,15 @@
       "id": "Unlimited-SVG-BF16",
       "source": "baidu/Unlimited-SVG",
       "category": "image",
-      "version": "2026.4.0-bf16-1024-kv32k-fxbx1",
+      "version": "2026.4.0-bf16-1024-kv32k-fxbx3",
       "precision": "BF16",
       "sdk": "2026.4.0",
       "license": "MIT",
-      "description": "Unlimited-SVG (baidu) BF16 on one Furiosa RNGD: image to SVG code. SAM+CLIP vision and the DeepSeek-V2 MoE LM (KV 32768) run as compiled SDK units chained on the device, about 17 ms per generated token.",
+      "description": "Unlimited-SVG (baidu) BF16 on one Furiosa RNGD: image to SVG code. SAM+CLIP vision and the DeepSeek-V2 MoE LM (KV 32768) run as compiled SDK units chained on the device, about 11 ms per token when serving; the serving page shows the SVG as an image.",
       "published_on": "2026-12-10",
       "hf": "https://huggingface.co/softandsweet/baidu-unlimited-svg-rngd-fxbex",
       "usage": "https://huggingface.co/softandsweet/baidu-unlimited-svg-rngd-fxbex",
-      "weights_mode": "standalone"
+      "weights_mode": "mixed"
     },
     {
       "id": "yolo11-onnx",
