@@ -110,5 +110,33 @@
       "schema_version": 1
     },
     "published_on": "2026-12-07"
+  },
+  {
+    "entry": {
+      "model": {
+        "category": "LLM",
+        "cover_url": "",
+        "name": "Qwen/Qwen4-35B-A3B",
+        "package_license": "apache-2.0",
+        "readme": "Qwen4-35B-A3B의 **텍스트 생성**을 Furiosa RNGD 한 장에서 실행하는 패키지입니다. 비전과 MTP는 포함하지 않습니다.\n\n## ctx96k-0.1에서 바뀐 것\n- 프롬프트를 32토큰씩 처리합니다. 긴 프롬프트의 첫 요청이 3.3~7.5배 빨라졌습니다.\n- `.fxbx`(35 MB)에 가중치를 담지 않습니다. 첫 실행에 원본 저장소의 고정 리비전에서 받아 한 번 변환합니다.\n- fxbx 0.10.22에서 OpenAI 호환 기능이 늘었습니다.\n\n## 첫 실행에 필요한 것\n- 원본 파일 약 114 GB 다운로드(Hugging Face 캐시, SHA-256 확인).\n- 변환 결과 약 34 GB 저장(fxbX 캐시. `QWEN4_WEIGHTS_DIR`로 위치 변경). 여유 공간이 40 GB 미만이면 멈춥니다.\n- 첫 적재는 약 20분 걸렸습니다(n-gram 파일 약 42 GB를 이미 받은 상태에서 측정). 처음부터 받으면 더 걸립니다.\n\n## 속도 (RNGD 1장, 첫 요청의 프롬프트 처리)\n| 프롬프트 토큰 | ctx96k-0.1 방식 | ctx96k-0.2 |\n|---:|---:|---:|\n| 512 | 8.5 s | 2.6 s |\n| 1,600 | 26.1 s | 7.4 s |\n| 4,096 | 115.5 s | 21.6 s |\n| 34,000 | 1326.5 s | 175.8 s |\n\n생성은 토큰당 약 20 ms입니다. 앞부분이 같은 요청은 저장한 상태를 재사용합니다.\n\n## 요청 방법\n- 프롬프트(채팅 템플릿 포함) + 생성 토큰이 **98304** 이하여야 합니다. 넘으면 자르지 않고 거절합니다.\n- **fxbx 0.10.22 이상:** 스트리밍, `usage`, `finish_reason`, `stop`, `reasoning_content`, 도구 호출, `temperature`·`top_p`·`top_k`·`seed`, `reasoning_effort`.\n- 더 낮은 fxbx에서는 기존처럼 탐욕 디코딩·비스트리밍이며 `max_tokens` 기본값이 32입니다.\n- 미지원: n>1, penalty, logprobs, JSON 모드, 이미지·음성 입력, 도구 강제 선택, 임베딩, 동시 요청.\n\n## 확인한 것\n- 32토큰 처리와 토큰 하나씩 처리의 마지막 토큰 logit 비교(512·1,600·4,096·34,000토큰): 1순위 동일, KL 0.00000.\n- 원본에서 다시 만든 가중치가 검증한 팩과 바이트 단위로 같습니다. 실행 때도 텐서마다 해시를 확인합니다.\n- `fxbx serve`(0.10.22)에 HTTP 검사 17개와 공식 `openai` 파이썬 클라이언트 검사.\n- 원본 모델(bf16, CPU) 비교는 같은 가중치의 ctx96k-0.1에서 했습니다: 짧은 글 393위치, 1순위 일치 97.2%, 평균 KL 0.0197.\n\n## 확인하지 않은 것\n- 최대 길이(98304토큰) 요청, 벤치마크 점수, 한국어·코드 품질 평가, RNGD 한 장 외의 구성.\n\n이식 소스와 작업 기록: https://github.com/smallstep-zzz/FuryLab/tree/main/qwen4-35b-a3b",
+        "short_description": "Qwen4-35B-A3B 텍스트 생성, RNGD 1장, 입력+출력 최대 98304토큰. 가중치는 원본에서 받습니다(첫 실행 약 114GB 다운로드 후 변환).",
+        "source_license": "apache-2.0",
+        "source_repo": "Qwen/Qwen4-35B-A3B",
+        "source_revision": "849378c8db0d4537b7c6731738147378729d8920"
+      },
+      "release": {
+        "adapter": "qwen4_rngd",
+        "artifact_url": "https://huggingface.co/softandsweet/qwen4-35b-a3b-ctx96k-rngd-fxbx/resolve/8ca9a2f9a6f4bcd298899730b899f13d0a227bc9/releases/ctx96k-0.2/958333fdf64b875961ac01ebced48b1e083f565315552bd640562402423eb28b/qwen4-35b-a3b-ctx96k.fxbx",
+        "author_sha256": "958333fdf64b875961ac01ebced48b1e083f565315552bd640562402423eb28b",
+        "precision": "Mixed",
+        "runtime_version": "0.10.22",
+        "sdk_version": "2026.4.0",
+        "target": "Furiosa RNGD",
+        "version": "ctx96k-0.2",
+        "weights_mode": "external"
+      },
+      "schema_version": 1
+    },
+    "published_on": "2026-12-15"
   }
 ]
