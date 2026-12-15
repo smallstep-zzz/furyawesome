@@ -431,27 +431,27 @@ window.furyWebUsageSnapshot = {
       }
     },
     "Qwen/Qwen4-35B-A3B": {
-      "version": "ctx96k-0.1",
-      "author_sha256": "c554f813c97d37ab81fb129492e12f1bb58b0982a97cf06a49b9209dce234608",
+      "version": "ctx96k-0.2",
+      "author_sha256": "958333fdf64b875961ac01ebced48b1e083f565315552bd640562402423eb28b",
       "recipe": {
-        "version": "ctx96k-0.1",
+        "version": "ctx96k-0.2",
         "setup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Qwen/Qwen4-35B-A3B --sample",
         "rerun": "source fury/bin/activate\nfxbx run Qwen/Qwen4-35B-A3B --sample",
         "activate": "source fury/bin/activate",
         "detailSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx run Qwen/Qwen4-35B-A3B --sample",
-        "serve": "fxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.1 --port 8000",
-        "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.1 --port 8000",
-        "serveQuick": "source fury/bin/activate\nfxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.1 --port 8000",
+        "serve": "fxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.2 --port 8000",
+        "serveSetup": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.2 --port 8000",
+        "serveQuick": "source fury/bin/activate\nfxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.2 --port 8000",
         "python": "from pathlib import Path\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {'model': 'Qwen/Qwen4-35B-A3B',\n 'messages': [{'content': 'What is 2+2? Reply briefly.', 'role': 'user'}]}\n\nrequest = Request(\n    \"http://127.0.0.1:8000/v1/chat/completions\", data=json.dumps(payload).encode(),\n    headers={\"Content-Type\": \"application/json\"},\n)\nwith urlopen(request, timeout=600) as response:  # raises on an HTTP error status\n    result = json.load(response)\ntext = result[\"choices\"][0][\"message\"][\"content\"]\nfilename = \"result.txt\"\nif len(text) > 2000:\n    Path(filename).write_text(text + \"\\n\", encoding=\"utf-8\")\n    print(Path(filename).resolve())\nelse:\n    print(text)",
-        "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.1 --port 8000",
+        "detailServe": "python -m venv fury\nsource fury/bin/activate\npython -m pip install --upgrade fxbx\nfxbx serve Qwen/Qwen4-35B-A3B@ctx96k-0.2 --port 8000",
         "serveNote": ""
       },
       "introduction": {
         "title": "긴 글을 읽고 생각한 뒤 답하는 대화 모델이에요.",
         "about": "Alibaba Qwen 팀의 Qwen4-35B-A3B(전문가 혼합 방식, 총 35B 중 토큰당 약 3B 사용)를 Furiosa RNGD 한 장에서 실행합니다. 답하기 전에 추론 과정을 먼저 씁니다. 라이선스는 Apache-2.0입니다.",
-        "use": "텍스트 대화만 지원합니다. 입력과 출력 합이 98304토큰 이하여야 하고 한 번에 한 요청을 처리합니다. 추론이 출력 토큰을 먼저 쓰므로 HTTP 요청에는 max_tokens를 수백 이상으로 지정하세요(기본 32). 첫 실행에는 패키지 약 36GB와 원본 파일 약 42GB를 받습니다.",
-        "performance": "프롬프트 처리와 생성 모두 토큰당 약 40ms입니다(RNGD 1장). 긴 프롬프트의 첫 요청은 길이에 비례해 오래 걸리고, 같은 앞부분을 다시 보내면 저장한 상태를 재사용합니다.",
-        "version": "ctx96k-0.1"
+        "use": "텍스트 대화만 지원합니다. OpenAI 호환 API로 스트리밍과 도구 호출을 쓸 수 있습니다(fxbx 0.10.22). 입력과 출력 합이 98304토큰 이하여야 하고 한 번에 한 요청을 처리합니다. 추론이 출력 토큰을 먼저 쓰므로 max_tokens를 지정한다면 수백 이상으로 하세요(생략하면 최대 4096). 패키지는 35MB이고, 첫 실행에 원본 파일 약 114GB를 받아 가중치를 변환합니다(저장 약 34GB, 약 20분 이상).",
+        "performance": "프롬프트를 32토큰씩 처리합니다. 4,096토큰 프롬프트의 첫 처리는 약 22초(이전 릴리스 116초), 34,000토큰은 약 3분(이전 22분)입니다. 생성은 토큰당 약 20ms입니다(RNGD 1장). 같은 앞부분을 다시 보내면 저장한 상태를 재사용합니다.",
+        "version": "ctx96k-0.2"
       }
     },
     "baidu/Unlimited-SVG": {
